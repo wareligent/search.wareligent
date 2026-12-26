@@ -11,84 +11,42 @@
 
 <style>
 :root{
-  --blue:#0866ff;--blue2:#3985ff;
-  --bg:#f6f8fc;--surface:#fff;--surface2:#eef3fa;
-  --ink:#182333;--muted:#778397;--line:#e5eaf1;
-  --shadow:0 12px 35px rgba(20,40,75,.10);
+--blue:#0866ff;--blue2:#3985ff;--bg:#f6f8fc;--surface:#fff;
+--surface2:#eef3fa;--ink:#182333;--muted:#778397;--line:#e5eaf1;
+--shadow:0 12px 35px rgba(20,40,75,.10)
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{
-  margin:0;font-family:Inter,"Segoe UI",Arial,sans-serif;
-  background:var(--bg);color:var(--ink);min-height:100vh;
-  transition:background .25s,color .25s;
-}
+body{margin:0;font-family:Inter,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;transition:.25s}
 button,input{font:inherit}
 button{cursor:pointer;-webkit-tap-highlight-color:transparent;color:inherit}
 a{text-decoration:none;color:inherit}
-button:focus-visible,a:focus-visible,input:focus-visible{
-  outline:3px solid #75a7ff;outline-offset:3px;
-}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #75a7ff;outline-offset:3px}
 button:active{transform:scale(.96)}
 body.dark{
-  --bg:#101827;--surface:#19263a;--surface2:#22334a;
-  --ink:#edf3ff;--muted:#a6b3c9;--line:#2c3a50;
-  --shadow:0 12px 35px rgba(0,0,0,.25);
+--bg:#101827;--surface:#19263a;--surface2:#22334a;
+--ink:#edf3ff;--muted:#a6b3c9;--line:#2c3a50;
+--shadow:0 12px 35px rgba(0,0,0,.25)
 }
 
 /* HEADER */
-.header{
-  position:absolute;top:0;left:0;width:100%;height:75px;
-  padding:0 clamp(18px,5vw,75px);display:flex;
-  align-items:center;justify-content:space-between;
-  z-index:10;color:#fff;
-}
+.header{position:absolute;top:0;left:0;width:100%;height:75px;padding:0 clamp(18px,5vw,75px);display:flex;align-items:center;justify-content:space-between;z-index:10;color:#fff}
 .brand{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:850;letter-spacing:-1px}
 .brand img{width:38px;height:38px;object-fit:contain}
 .brand-name span,.hero-title span{color:#83b4ff}
 .header-right{display:flex;align-items:center;gap:10px}
 .header-link{padding:10px 15px;border-radius:10px;font-size:13px;transition:.2s}
 .header-link:hover{background:#ffffff25}
-.icon-btn{
-  width:42px;height:42px;display:grid;place-items:center;
-  border:1px solid #ffffff65;background:#ffffff18;color:white;
-  border-radius:50%;font-size:19px;backdrop-filter:blur(12px);transition:.25s;
-}
+.icon-btn{width:42px;height:42px;display:grid;place-items:center;border:1px solid #ffffff65;background:#ffffff18;color:white;border-radius:50%;font-size:19px;backdrop-filter:blur(12px);transition:.25s}
 .icon-btn:hover{background:#fff;color:#1b4b91;transform:translateY(-2px)}
 
 /* HERO */
-.hero{
-  min-height:100svh;position:relative;overflow:hidden;
-  display:flex;align-items:center;justify-content:center;
-  padding:110px 20px 95px;color:white;
-  background:
-    linear-gradient(180deg,rgba(8,20,38,.18),rgba(8,20,38,.05) 42%,rgba(8,20,38,.58)),
-    url("https://images.unsplash.com/photo-1418985991508-e47386d96a71?auto=format&fit=crop&w=2400&q=90")
-    center/cover no-repeat,#263c55;
-}
-.hero:before{
-  content:"";position:absolute;inset:0;
-  background:radial-gradient(ellipse at center,transparent 10%,#07172b55 100%);
-  pointer-events:none;
-}
-.hero:after{
-  content:"";position:absolute;inset:0;
-  background:linear-gradient(110deg,transparent 35%,#ffffff12 50%,transparent 65%);
-  transform:translateX(-100%);animation:heroShine 10s ease-in-out infinite;
-  pointer-events:none;
-}
-@keyframes heroShine{
-  0%,65%{transform:translateX(-100%)}
-  100%{transform:translateX(100%)}
-}
-.hero-content{
-  width:min(850px,100%);text-align:center;position:relative;
-  z-index:1;animation:appear .8s ease both;
-}
-@keyframes appear{
-  from{opacity:0;transform:translateY(22px)}
-  to{opacity:1;transform:translateY(0)}
-}
+.hero{min-height:100svh;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:110px 20px 95px;color:white;background:linear-gradient(180deg,rgba(8,20,38,.18),rgba(8,20,38,.05) 42%,rgba(8,20,38,.58)),url("https://images.unsplash.com/photo-1418985991508-e47386d96a71?auto=format&fit=crop&w=2400&q=90") center/cover no-repeat,#263c55}
+.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 10%,#07172b55 100%);pointer-events:none}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,#ffffff12 50%,transparent 65%);transform:translateX(-100%);animation:heroShine 10s ease-in-out infinite;pointer-events:none}
+@keyframes heroShine{0%,65%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+.hero-content{width:min(850px,100%);text-align:center;position:relative;z-index:1;animation:appear .8s ease both}
+@keyframes appear{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
 .hero-brand{display:flex;align-items:center;justify-content:center;gap:13px;margin-bottom:15px}
 .hero-brand img{width:60px;height:60px;object-fit:contain;filter:drop-shadow(0 5px 12px #0004)}
 .hero-title{font-size:clamp(43px,7vw,76px);font-weight:850;letter-spacing:-4px;line-height:1;text-shadow:0 5px 22px #0003}
@@ -96,17 +54,8 @@ body.dark{
 
 /* SEARCH */
 .search-shell{width:min(760px,100%);margin:auto;position:relative}
-.search-box{
-  min-height:66px;padding:8px 10px 8px 21px;
-  display:flex;align-items:center;gap:12px;border-radius:17px;
-  background:#fff;color:#17243b;position:relative;
-  box-shadow:0 12px 40px #0003;isolation:isolate;transition:.3s;
-}
-.search-box:before{
-  content:"";position:absolute;inset:-2px;border-radius:19px;
-  background:linear-gradient(110deg,#4c9bff,#fff,#35d5ff,#4c9bff);
-  background-size:250% 250%;z-index:-1;opacity:0;transition:opacity .3s;
-}
+.search-box{min-height:66px;padding:8px 10px 8px 21px;display:flex;align-items:center;gap:12px;border-radius:17px;background:#fff;color:#17243b;position:relative;box-shadow:0 12px 40px #0003;isolation:isolate;transition:.3s}
+.search-box:before{content:"";position:absolute;inset:-2px;border-radius:19px;background:linear-gradient(110deg,#4c9bff,#fff,#35d5ff,#4c9bff);background-size:250% 250%;z-index:-1;opacity:0;transition:opacity .3s}
 .search-box:focus-within:before{opacity:1;animation:borderFlow 3s linear infinite}
 @keyframes borderFlow{0%{background-position:0% 50%}100%{background-position:250% 50%}}
 .search-box:focus-within{transform:translateY(-3px);box-shadow:0 16px 48px #0005,0 0 0 4px #83aaff45}
@@ -114,48 +63,28 @@ body.dark{
 .search-box input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:#17243b;font-size:16px}
 .search-box input::placeholder{color:#9aa6b8}
 .search-control{display:flex;align-items:center;gap:5px}
-.small-control{
-  width:40px;height:40px;border:0;border-radius:50%;
-  background:transparent;color:#62738d;display:grid;place-items:center;transition:.2s;
-}
+.small-control{width:40px;height:40px;border:0;border-radius:50%;background:transparent;color:#62738d;display:grid;place-items:center;transition:.2s}
 .small-control:hover{background:#edf3ff;color:var(--blue);transform:scale(1.08)}
 .clear{display:none}
 .voice-btn svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .voice-btn.recording{color:#e33455;background:#ffe9ee;animation:micPulse 1s infinite}
 @keyframes micPulse{50%{box-shadow:0 0 0 8px #ff6b7b30}}
-.search-submit{
-  width:51px;height:48px;flex-shrink:0;display:grid;place-items:center;
-  border:1px solid #0866ff;border-radius:13px;
-  background:linear-gradient(135deg,#1675ff,#0755df);color:white;
-  box-shadow:0 5px 13px rgba(8,102,255,.28);transition:.25s;
-}
+.search-submit{width:51px;height:48px;flex-shrink:0;display:grid;place-items:center;border:1px solid #0866ff;border-radius:13px;background:linear-gradient(135deg,#1675ff,#0755df);color:white;box-shadow:0 5px 13px rgba(8,102,255,.28);transition:.25s}
 .search-submit svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:.25s}
 .search-submit:hover{background:linear-gradient(135deg,#398aff,#004bc7);border-color:#398aff;box-shadow:0 8px 20px rgba(8,102,255,.42);transform:translateY(-2px)}
 .search-submit:hover svg{transform:translateX(3px)}
-.suggestions{
-  display:none;position:absolute;top:76px;left:0;right:0;
-  background:#fff;color:#17243b;padding:8px;border-radius:15px;
-  box-shadow:var(--shadow);z-index:20;text-align:left;
-}
+.suggestions{display:none;position:absolute;top:76px;left:0;right:0;background:#fff;color:#17243b;padding:8px;border-radius:15px;box-shadow:var(--shadow);z-index:20;text-align:left}
 .suggestions.open{display:block;animation:appear .2s ease}
 .suggestion{padding:12px 14px;display:flex;gap:13px;align-items:center;border-radius:10px;cursor:pointer;font-size:14px;color:#65738a;transition:.2s}
 .suggestion:hover{background:#f0f5ff;color:var(--blue)}
 
 /* HERO BUTTONS */
 .hero-actions{display:flex;justify-content:center;gap:12px;margin-top:20px}
-.hero-btn{
-  padding:12px 21px;border:1px solid #ffffff85;border-radius:11px;
-  background:#ffffff18;color:white;font-size:13px;font-weight:650;
-  backdrop-filter:blur(10px);transition:.25s;
-}
+.hero-btn{padding:12px 21px;border:1px solid #ffffff85;border-radius:11px;background:#ffffff18;color:white;font-size:13px;font-weight:650;backdrop-filter:blur(10px);transition:.25s}
 .hero-btn.primary{background:white;color:#1d4e91;border-color:white}
 .hero-btn:hover{transform:translateY(-3px);background:white;color:#1d4ed8;box-shadow:0 8px 20px #0002}
 .category-row{display:flex;justify-content:center;flex-wrap:wrap;gap:11px;margin-top:43px}
-.category{
-  display:flex;align-items:center;gap:9px;padding:11px 16px;
-  border:1px solid #ffffff60;border-radius:12px;background:#ffffff17;
-  color:white;font-size:13px;backdrop-filter:blur(10px);transition:.25s;
-}
+.category{display:flex;align-items:center;gap:9px;padding:11px 16px;border:1px solid #ffffff60;border-radius:12px;background:#ffffff17;color:white;font-size:13px;backdrop-filter:blur(10px);transition:.25s}
 .category:hover{background:white;color:#1d4ed8;transform:translateY(-4px)}
 .category-icon{font-size:17px}
 .hero-bottom{position:absolute;bottom:21px;left:0;width:100%;text-align:center;color:#ffffffc0;font-size:11px;letter-spacing:.8px;z-index:2}
@@ -247,787 +176,762 @@ body.dark .page.active{background:var(--blue);color:white}
 
 @media(max-width:900px){.result-layout{grid-template-columns:1fr}.side-panel{display:none}}
 @media(max-width:600px){
-  .header{height:65px;padding:0 16px}
-  .brand{font-size:19px;gap:8px}.brand img{width:32px;height:32px}
-  .header-link{display:none}.icon-btn{width:39px;height:39px}
-  .hero{padding:105px 17px 85px}
-  .hero-brand img{width:48px;height:48px}
-  .hero-title{font-size:clamp(38px,11vw,55px);letter-spacing:-3px}
-  .hero-subtitle{font-size:13px;margin:16px 0 28px}
-  .search-box{min-height:59px;padding:7px 8px 7px 14px;gap:7px;border-radius:14px}
-  .search-box input{font-size:14px}.search-symbol{font-size:21px}
-  .small-control{width:34px;height:36px}
-  .search-submit{width:43px;height:43px;border-radius:11px}
-  .search-submit svg{width:21px;height:21px}
-  .hero-actions{gap:8px}.hero-btn{padding:11px 14px;font-size:11px}
-  .category-row{gap:8px;margin-top:34px}
-  .category{padding:9px 11px;font-size:11px;gap:6px}
-  .hero-bottom{bottom:16px;font-size:10px}
-  .info-chip{right:12px;bottom:50px;font-size:11px}
-  .results{width:calc(100% - 30px);margin:25px auto 50px}
-  .result-head{align-items:flex-start}.tabs{width:100%;padding-bottom:4px}
-  .tab{padding:9px 11px;font-size:12px}
-  .result-title{font-size:18px}.result-desc{font-size:13px}
-  .footer{padding:20px;flex-direction:column;align-items:flex-start}
-  .footer-links{gap:17px}.drawer{padding:20px 18px 30px}
+.header{height:65px;padding:0 16px}
+.brand{font-size:19px;gap:8px}.brand img{width:32px;height:32px}
+.header-link{display:none}.icon-btn{width:39px;height:39px}
+.hero{padding:105px 17px 85px}
+.hero-brand img{width:48px;height:48px}
+.hero-title{font-size:clamp(38px,11vw,55px);letter-spacing:-3px}
+.hero-subtitle{font-size:13px;margin:16px 0 28px}
+.search-box{min-height:59px;padding:7px 8px 7px 14px;gap:7px;border-radius:14px}
+.search-box input{font-size:14px}.search-symbol{font-size:21px}
+.small-control{width:34px;height:36px}
+.search-submit{width:43px;height:43px;border-radius:11px}
+.search-submit svg{width:21px;height:21px}
+.hero-actions{gap:8px}.hero-btn{padding:11px 14px;font-size:11px}
+.category-row{gap:8px;margin-top:34px}
+.category{padding:9px 11px;font-size:11px;gap:6px}
+.hero-bottom{bottom:16px;font-size:10px}
+.info-chip{right:12px;bottom:50px;font-size:11px}
+.results{width:calc(100% - 30px);margin:25px auto 50px}
+.result-head{align-items:flex-start}.tabs{width:100%;padding-bottom:4px}
+.tab{padding:9px 11px;font-size:12px}
+.result-title{font-size:18px}.result-desc{font-size:13px}
+.footer{padding:20px;flex-direction:column;align-items:flex-start}
+.footer-links{gap:17px}.drawer{padding:20px 18px 30px}
 }
 @media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 }
 </style>
 </head>
 
 <body>
-
 <header class="header">
-  <a class="brand" href="#" id="homeLink">
-    <img src="logo.png" alt="Wareligent">
-    <span class="brand-name">wareligent<span>.</span></span>
-  </a>
-  <div class="header-right">
-    <a class="header-link" href="https://wareligent.vercel.app" target="_blank" rel="noopener">About Wareligent ↗</a>
-    <button class="icon-btn" id="historyBtn" title="Search history">◷</button>
-    <button class="icon-btn" id="themeBtn" title="Change theme">☾</button>
-    <button class="icon-btn" id="menuBtn" title="Open menu">☰</button>
-  </div>
+<a class="brand" href="#" id="homeLink"><img src="logo.png" alt="Wareligent"><span class="brand-name">wareligent<span>.</span></span></a>
+<div class="header-right">
+<a class="header-link" href="https://wareligent.vercel.app" target="_blank" rel="noopener">About Wareligent ↗</a>
+<button class="icon-btn" id="historyBtn" title="Search history">◷</button>
+<button class="icon-btn" id="themeBtn" title="Change theme">☾</button>
+<button class="icon-btn" id="menuBtn" title="Open menu">☰</button>
+</div>
 </header>
 
 <section class="hero" id="home">
-  <div class="hero-content">
-    <div class="hero-brand">
-      <img src="logo.png" alt="">
-      <div class="hero-title">wareligent<span>.</span></div>
-    </div>
-    <p class="hero-subtitle">Discover more. Explore everything.</p>
-
-    <div class="search-shell">
-      <form class="search-box" id="searchForm" autocomplete="off">
-        <span class="search-symbol">⌕</span>
-        <input id="searchInput" type="search" placeholder="Search the web" aria-label="Search the web">
-        <div class="search-control">
-          <button type="button" class="small-control clear" id="clearBtn">×</button>
-          <button type="button" class="small-control voice-btn" id="voiceBtn" title="Voice search">
-            <svg viewBox="0 0 24 24">
-              <rect x="9" y="2.5" width="6" height="12" rx="3"></rect>
-              <path d="M5.5 11.5a6.5 6.5 0 0 0 13 0"></path>
-              <path d="M12 18v3.5M9 21.5h6"></path>
-            </svg>
-          </button>
-          <button type="submit" class="search-submit" aria-label="Search">
-            <svg viewBox="0 0 24 24">
-              <path d="M5 12h14"></path><path d="m13 5 7 7-7 7"></path>
-            </svg>
-          </button>
-        </div>
-      </form>
-      <div class="suggestions" id="suggestions"></div>
-    </div>
-
-    <div class="hero-actions">
-      <button class="hero-btn primary" id="searchBtn">Search Wareligent</button>
-      <button class="hero-btn" id="luckyBtn">Surprise me ↗</button>
-    </div>
-
-    <div class="category-row">
-      <button class="category" data-query="Technology"><span class="category-icon">✦</span>Technology</button>
-      <button class="category" data-query="World news"><span class="category-icon">▤</span>News</button>
-      <button class="category" data-query="Science"><span class="category-icon">◎</span>Science</button>
-      <button class="category" data-query="Learn programming"><span class="category-icon">{ }</span>Programming</button>
-    </div>
-  </div>
-  <div class="info-chip">⌖ &nbsp; Explore the web</div>
-  <div class="hero-bottom">A SMARTER WAY TO DISCOVER THE WEB · WARELIGENT</div>
+<div class="hero-content">
+<div class="hero-brand"><img src="logo.png" alt=""><div class="hero-title">wareligent<span>.</span></div></div>
+<p class="hero-subtitle">Discover more. Explore everything.</p>
+<div class="search-shell">
+<form class="search-box" id="searchForm" autocomplete="off">
+<span class="search-symbol">⌕</span>
+<input id="searchInput" type="search" placeholder="Search the web" aria-label="Search the web">
+<div class="search-control">
+<button type="button" class="small-control clear" id="clearBtn">×</button>
+<button type="button" class="small-control voice-btn" id="voiceBtn" title="Voice search">
+<svg viewBox="0 0 24 24"><rect x="9" y="2.5" width="6" height="12" rx="3"></rect><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0"></path><path d="M12 18v3.5M9 21.5h6"></path></svg>
+</button>
+<button type="submit" class="search-submit" aria-label="Search">
+<svg viewBox="0 0 24 24"><path d="M5 12h14"></path><path d="m13 5 7 7-7 7"></path></svg>
+</button>
+</div>
+</form>
+<div class="suggestions" id="suggestions"></div>
+</div>
+<div class="hero-actions">
+<button class="hero-btn primary" id="searchBtn">Search Wareligent</button>
+<button class="hero-btn" id="luckyBtn">Surprise me ↗</button>
+</div>
+<div class="category-row">
+<button class="category" data-query="Technology"><span class="category-icon">✦</span>Technology</button>
+<button class="category" data-query="World news"><span class="category-icon">▤</span>News</button>
+<button class="category" data-query="Science"><span class="category-icon">◎</span>Science</button>
+<button class="category" data-query="Learn programming"><span class="category-icon">{ }</span>Programming</button>
+</div>
+</div>
+<div class="info-chip">⌖ &nbsp; Explore the web</div>
+<div class="hero-bottom">A SMARTER WAY TO DISCOVER THE WEB · WARELIGENT</div>
 </section>
 
 <main>
 <section class="results" id="results">
-  <div class="result-layout">
-    <div>
-      <div class="result-head">
-        <div class="tabs">
-          <button class="tab active" data-type="web">All</button>
-          <button class="tab" data-type="images">Images</button>
-          <button class="tab" data-type="news">News</button>
-          <button class="tab" data-type="videos">Videos</button>
-          <button class="tab" data-type="maps">Maps</button>
-          <button class="tab" data-type="shopping">Shopping</button>
-        </div>
-        <span class="meta" id="meta"></span>
-      </div>
-      <div class="loading" id="loading">
-        <div class="spinner"></div>Searching the web...
-      </div>
-      <div id="resultList"></div>
-      <div class="pages" id="pages"></div>
-    </div>
-    <aside class="side-panel">
-      <h3>Related Searches</h3>
-      <div id="relatedList"><p>Related topics will appear here.</p></div>
-      <hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
-      <h3>About Wareligent</h3>
-      <p>Explore the web with Wareligent. Discover websites, information and resources from around the world.</p>
-    </aside>
-  </div>
+<div class="result-layout">
+<div>
+<div class="result-head">
+<div class="tabs">
+<button class="tab active" data-type="web">All</button>
+<button class="tab" data-type="images">Images</button>
+<button class="tab" data-type="news">News</button>
+<button class="tab" data-type="videos">Videos</button>
+<button class="tab" data-type="maps">Maps</button>
+<button class="tab" data-type="shopping">Shopping</button>
+</div>
+<span class="meta" id="meta"></span>
+</div>
+<div class="loading" id="loading"><div class="spinner"></div>Searching the web...</div>
+<div id="resultList"></div>
+<div class="pages" id="pages"></div>
+</div>
+<aside class="side-panel">
+<h3>Related Searches</h3>
+<div id="relatedList"><p>Related topics will appear here.</p></div>
+<hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
+<h3>About Wareligent</h3>
+<p>Explore the web with Wareligent. Discover websites, information and resources from around the world.</p>
+</aside>
+</div>
 </section>
 </main>
 
 <footer class="footer">
-  <span>© <span id="year"></span> Wareligent. All rights reserved.</span>
-  <div class="footer-links">
-    <a href="https://wareligent.vercel.app" target="_blank" rel="noopener">About</a>
-    <a href="mailto:wareligent@gmail.com">Feedback</a>
-    <a href="mailto:wareligent@gmail.com">Contact</a>
-    <a href="#" id="privacyBtn">Privacy</a>
-  </div>
+<span>© <span id="year"></span> Wareligent. All rights reserved.</span>
+<div class="footer-links">
+<a href="https://wareligent.vercel.app" target="_blank" rel="noopener">About</a>
+<a href="mailto:wareligent@gmail.com">Feedback</a>
+<a href="mailto:wareligent@gmail.com">Contact</a>
+<a href="#" id="privacyBtn">Privacy</a>
+</div>
 </footer>
 
 <div class="drawer-overlay" id="overlay"></div>
 <aside class="drawer" id="drawer">
-  <div class="drawer-head">
-    <div class="drawer-brand">wareligent.</div>
-    <button class="drawer-close" id="closeDrawer">×</button>
-  </div>
-  <div class="profile">
-    <div class="profile-circle">
-      <svg viewBox="0 0 48 48">
-        <circle cx="24" cy="16" r="8"></circle>
-        <path d="M9 42c0-9 6-15 15-15s15 6 15 15"></path>
-      </svg>
-    </div>
-    <p>Welcome to Wareligent</p>
-  </div>
-  <div class="drawer-section">
-    <button class="drawer-item" data-info="Rewards"><span class="dicon">♧</span>Rewards<span class="arrow">›</span></button>
-    <button class="drawer-item" data-info="Collections"><span class="dicon">▢</span>Collections<span class="arrow">›</span></button>
-  </div>
-  <div class="drawer-separator"></div>
-  <div class="drawer-section">
-    <button class="drawer-item" id="settingsToggle"><span class="dicon">⚙</span>Settings<span class="arrow" id="settingsArrow">⌄</span></button>
-    <div class="drawer-sub" id="settingsSub">
-      <div class="drawer-item" style="cursor:default"><span class="dicon">▣</span>SafeSearch<span class="arrow">Moderate</span></div>
-      <button class="drawer-item" id="drawerHistory"><span class="dicon">◷</span>Search history</button>
-    </div>
-  </div>
-  <div class="drawer-section">
-    <button class="drawer-item" id="themeToggle"><span class="dicon">◐</span>Theme<span class="arrow" id="themeArrow">⌃</span></button>
-    <div class="drawer-sub open" id="themeSub">
-      <label class="theme-choice"><input type="radio" name="theme" value="light">Light</label>
-      <label class="theme-choice"><input type="radio" name="theme" value="dark">Dark</label>
-      <label class="theme-choice"><input type="radio" name="theme" value="system">System default</label>
-    </div>
-  </div>
-  <div class="drawer-section">
-    <button class="drawer-item" id="clearHistory"><span class="dicon">⌫</span>Clear search history</button>
-    <button class="drawer-item" id="drawerPrivacy"><span class="dicon">♙</span>Privacy</button>
-    <a class="drawer-item" href="mailto:wareligent@gmail.com"><span class="dicon">▢</span>Feedback</a>
-  </div>
-  <div class="drawer-section">
-    <p class="drawer-label">RECENT SEARCHES</p>
-    <div id="historyList"></div>
-  </div>
-  <div class="drawer-note"><strong>Wareligent Search</strong><br>Discover more. Explore everything.</div>
+<div class="drawer-head"><div class="drawer-brand">wareligent.</div><button class="drawer-close" id="closeDrawer">×</button></div>
+<div class="profile">
+<div class="profile-circle"><svg viewBox="0 0 48 48"><circle cx="24" cy="16" r="8"></circle><path d="M9 42c0-9 6-15 15-15s15 6 15 15"></path></svg></div>
+<p>Welcome to Wareligent</p>
+</div>
+<div class="drawer-section">
+<button class="drawer-item" data-info="Rewards"><span class="dicon">♧</span>Rewards<span class="arrow">›</span></button>
+<button class="drawer-item" data-info="Collections"><span class="dicon">▢</span>Collections<span class="arrow">›</span></button>
+</div>
+<div class="drawer-separator"></div>
+<div class="drawer-section">
+<button class="drawer-item" id="settingsToggle"><span class="dicon">⚙</span>Settings<span class="arrow" id="settingsArrow">⌄</span></button>
+<div class="drawer-sub" id="settingsSub">
+<div class="drawer-item" style="cursor:default"><span class="dicon">▣</span>SafeSearch<span class="arrow">Moderate</span></div>
+<button class="drawer-item" id="drawerHistory"><span class="dicon">◷</span>Search history</button>
+</div>
+</div>
+<div class="drawer-section">
+<button class="drawer-item" id="themeToggle"><span class="dicon">◐</span>Theme<span class="arrow" id="themeArrow">⌃</span></button>
+<div class="drawer-sub open" id="themeSub">
+<label class="theme-choice"><input type="radio" name="theme" value="light">Light</label>
+<label class="theme-choice"><input type="radio" name="theme" value="dark">Dark</label>
+<label class="theme-choice"><input type="radio" name="theme" value="system">System default</label>
+</div>
+</div>
+<div class="drawer-section">
+<button class="drawer-item" id="clearHistory"><span class="dicon">⌫</span>Clear search history</button>
+<button class="drawer-item" id="drawerPrivacy"><span class="dicon">♙</span>Privacy</button>
+<a class="drawer-item" href="mailto:wareligent@gmail.com"><span class="dicon">▢</span>Feedback</a>
+</div>
+<div class="drawer-section">
+<p class="drawer-label">RECENT SEARCHES</p>
+<div id="historyList"></div>
+</div>
+<div class="drawer-note"><strong>Wareligent Search</strong><br>Discover more. Explore everything.</div>
 </aside>
 <div class="toast" id="toast"></div>
 
 <script>
-/* =========================================
-   WARELIGENT SEARCH CONFIGURATION
-========================================= */
-
-const CONFIG = {
-  supabaseURL:"https://xveccsbdrysuiwyuvodw.supabase.co",
-  // নিজের sb_publishable key এখানে বসাও।
-  // কখনো sb_secret বা service_role key বসাবে না।
-  supabaseKey:"sb_publishable_HkyRE170ylT0kkdZxbwUSQ_ihHrS_Ra",
-  table:"websites",
-  resultsPerPage:8,
-  historyLimit:8
+/* WARELIGENT CONFIG */
+const CONFIG={
+supabaseURL:"https://xveccsbdrysuiwyuvodw.supabase.co",
+supabaseKey:"sb_publishable_HkyRE170ylT0kkdZxbwUSQ_ihHrS_Ra",
+table:"websites",
+resultsPerPage:8,
+historyLimit:8
 };
 
-const $ = id => document.getElementById(id);
+const $=id=>document.getElementById(id);
 let currentQuery="",currentType="web",currentPage=1;
 let requestNumber=0,currentTotal=0;
 
-/* UTILITIES */
 function notify(message){
-  const toast=$("toast");
-  toast.textContent=message;
-  toast.classList.add("show");
-  clearTimeout(notify.timer);
-  notify.timer=setTimeout(()=>toast.classList.remove("show"),2500);
+const toast=$("toast");
+toast.textContent=message;
+toast.classList.add("show");
+clearTimeout(notify.timer);
+notify.timer=setTimeout(()=>toast.classList.remove("show"),2500);
 }
 
 function escapeHTML(value){
-  return String(value??"").replace(/[&<>"']/g,c=>({
-    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-  })[c]);
+return String(value??"").replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+})[c]);
 }
 
 function safeURL(value){
-  try{
-    const u=new URL(value);
-    return ["http:","https:"].includes(u.protocol)?u.href:"#";
-  }catch{return "#";}
+try{
+const u=new URL(value);
+return ["http:","https:"].includes(u.protocol)?u.href:"#";
+}catch{return "#";}
 }
 
 function getDomain(value){
-  try{return new URL(value).hostname.replace(/^www\./,"")}
-  catch{return "Website"}
+try{return new URL(value).hostname.replace(/^www\./,"")}
+catch{return "Website";}
 }
 
 function getFavicon(url){
-  const domain=getDomain(url);
-  if(domain==="Website")return "";
-  return "https://www.google.com/s2/favicons?domain="+encodeURIComponent(domain)+"&sz=64";
+const domain=getDomain(url);
+if(domain==="Website")return "";
+return "https://www.google.com/s2/favicons?domain="+encodeURIComponent(domain)+"&sz=64";
 }
 
-/* SEARCH HISTORY */
+/* HISTORY */
 function getHistory(){
-  try{return JSON.parse(localStorage.getItem("wareligent_history")||"[]")}
-  catch{return []}
+try{return JSON.parse(localStorage.getItem("wareligent_history")||"[]")}
+catch{return [];}
 }
 
 function saveHistory(query){
-  const list=getHistory().filter(x=>x.toLowerCase()!==query.toLowerCase());
-  list.unshift(query);
-  try{
-    localStorage.setItem("wareligent_history",JSON.stringify(list.slice(0,CONFIG.historyLimit)));
-  }catch(error){console.warn(error)}
-  renderHistory();
+const list=getHistory().filter(x=>x.toLowerCase()!==query.toLowerCase());
+list.unshift(query);
+try{localStorage.setItem("wareligent_history",JSON.stringify(list.slice(0,CONFIG.historyLimit)))}catch{}
+renderHistory();
 }
 
 function renderHistory(){
-  const list=$("historyList");
-  const history=getHistory();
-  if(!history.length){
-    list.innerHTML='<p style="font-size:12px;color:var(--muted)">No recent searches.</p>';
-    return;
-  }
-  list.innerHTML=history.map(item=>`
-    <div class="history-entry" data-history="${escapeHTML(item)}">
-      <span>◷ &nbsp;${escapeHTML(item)}</span><span>›</span>
-    </div>`).join("");
+const history=getHistory();
+if(!history.length){
+$("historyList").innerHTML='<p style="font-size:12px;color:var(--muted)">No recent searches.</p>';
+return;
+}
+$("historyList").innerHTML=history.map(item=>`
+<div class="history-entry" data-history="${escapeHTML(item)}">
+<span>◷ &nbsp;${escapeHTML(item)}</span><span>›</span>
+</div>`).join("");
 }
 
-/* SEARCH ENGINE URLS */
+/* SEARCH PROVIDER URLS */
 function providerURL(provider,query,type){
-  const q=encodeURIComponent(query);
+const q=encodeURIComponent(query);
 
-  if(provider==="DuckDuckGo"){
-    return "https://duckduckgo.com/?q="+q;
-  }
-
-  if(provider==="Bing"){
-    const extra={
-      images:"&scope=images",
-      news:"&scope=news",
-      videos:"&scope=video",
-      maps:"&scope=maps",
-      shopping:"&scope=shopping"
-    };
-    return "https://www.bing.com/search?q="+q+(extra[type]||"");
-  }
-
-  if(provider==="Google"){
-    const extra={
-      images:"&tbm=isch",
-      news:"&tbm=nws",
-      videos:"&tbm=vid",
-      maps:"&tbm=map",
-      shopping:"&tbm=shop"
-    };
-    return "https://www.google.com/search?q="+q+(extra[type]||"");
-  }
-
-  if(provider==="Wikipedia"){
-    return "https://en.wikipedia.org/w/index.php?search="+q;
-  }
-
-  return "#";
+if(provider==="Google"){
+const extra={images:"&tbm=isch",news:"&tbm=nws",videos:"&tbm=vid",maps:"&tbm=map",shopping:"&tbm=shop"};
+return "https://www.google.com/search?q="+q+(extra[type]||"");
 }
 
-/* EXTERNAL SEARCH ENGINE RESULTS */
-function externalResults(query,type){
-  const providers=[
-    {
-      name:"Google",
-      title:"Search "+query+" on Google",
-      description:"Explore websites and information related to "+query+" using Google Search.",
-      favicon:"https://www.google.com/favicon.ico",
-      label:"Google Search"
-    },
-    {
-      name:"Bing",
-      title:"Search "+query+" on Bing",
-      description:"Discover web pages and resources related to "+query+" with Microsoft Bing.",
-      favicon:"https://www.bing.com/sa/simg/favicon-2x.ico",
-      label:"Bing Search"
-    },
-    {
-      name:"DuckDuckGo",
-      title:"Search "+query+" on DuckDuckGo",
-      description:"Explore independent web search results for "+query+".",
-      favicon:"https://duckduckgo.com/favicon.ico",
-      label:"DuckDuckGo Search"
-    },
-    {
-      name:"Wikipedia",
-      title:"Find "+query+" on Wikipedia",
-      description:"Explore encyclopedia articles and knowledge about "+query+".",
-      favicon:"https://en.wikipedia.org/static/favicon/wikipedia.ico",
-      label:"Wikipedia"
-    }
-  ];
+if(provider==="Bing"){
+const extra={images:"&scope=images",news:"&scope=news",videos:"&scope=video",maps:"&scope=maps",shopping:"&scope=shopping"};
+return "https://www.bing.com/search?q="+q+(extra[type]||"");
+}
 
-  return providers.map(p=>({
-    title:p.title,
-    url:providerURL(p.name,query,type),
-    description:p.description,
-    label:p.label,
-    source:p.name,
-    favicon:p.favicon
-  }));
+if(provider==="DuckDuckGo"){
+return "https://duckduckgo.com/?q="+q;
+}
+
+if(provider==="Wikipedia"){
+return "https://en.wikipedia.org/w/index.php?search="+q;
+}
+
+return "#";
+}
+
+/* EXTERNAL SEARCH RESULT CARDS */
+function externalResults(query,type){
+const providers=[
+{
+name:"Google",
+title:"Search "+query+" on Google",
+description:"Explore websites and information related to "+query+" using Google Search.",
+favicon:"https://www.google.com/favicon.ico",
+label:"Google Search"
+},
+{
+name:"Bing",
+title:"Search "+query+" on Bing",
+description:"Discover web pages and resources related to "+query+" with Microsoft Bing.",
+favicon:"https://www.bing.com/sa/simg/favicon-2x.ico",
+label:"Bing Search"
+},
+{
+name:"DuckDuckGo",
+title:"Search "+query+" on DuckDuckGo",
+description:"Explore independent web search results for "+query+".",
+favicon:"https://duckduckgo.com/favicon.ico",
+label:"DuckDuckGo Search"
+},
+{
+name:"Wikipedia",
+title:"Find "+query+" on Wikipedia",
+description:"Explore encyclopedia articles and knowledge about "+query+".",
+favicon:"https://en.wikipedia.org/static/favicon/wikipedia.ico",
+label:"Wikipedia"
+}
+];
+
+return providers.map(p=>({
+title:p.title,
+url:providerURL(p.name,query,type),
+description:p.description,
+label:p.label,
+source:p.name,
+favicon:p.favicon,
+isExternal:true
+}));
 }
 
 /* SUPABASE */
 function validateSupabaseConfig(){
-  if(!CONFIG.supabaseURL||!CONFIG.supabaseKey||
-     CONFIG.supabaseKey.includes("PASTE_YOUR")){
-    throw new Error("Supabase publishable key is missing. Add your sb_publishable key in CONFIG.");
-  }
-
-  if(CONFIG.supabaseKey.startsWith("sb_secret_")){
-    throw new Error("Secret keys cannot be used in browser code. Use a publishable key.");
-  }
+if(!CONFIG.supabaseURL||!CONFIG.supabaseKey||CONFIG.supabaseKey.includes("PASTE_YOUR")){
+throw new Error("Supabase publishable key is missing. Add your sb_publishable key in CONFIG.");
+}
+if(CONFIG.supabaseKey.startsWith("sb_secret_")){
+throw new Error("Secret keys cannot be used in browser code. Use a publishable key.");
+}
 }
 
 async function searchSupabase(query,page){
-  validateSupabaseConfig();
+validateSupabaseConfig();
 
-  const start=(page-1)*CONFIG.resultsPerPage;
-  const end=start+CONFIG.resultsPerPage-1;
-  const cleanQuery=query.trim().replace(/[\\%_*]/g,c=>"\\"+c);
+const start=(page-1)*CONFIG.resultsPerPage;
+const end=start+CONFIG.resultsPerPage-1;
+const cleanQuery=query.trim().replace(/[\\%_*]/g,c=>"\\"+c);
 
-  const params=new URLSearchParams();
-  params.set("select","url");
-  params.set("url","ilike.*"+cleanQuery+"*");
-  params.set("order","url.asc");
+const params=new URLSearchParams();
+params.set("select","url");
+params.set("url","ilike.*"+cleanQuery+"*");
+params.set("order","url.asc");
 
-  const endpoint=CONFIG.supabaseURL.replace(/\/$/,"")+
-    "/rest/v1/"+encodeURIComponent(CONFIG.table)+"?"+params.toString();
+const endpoint=CONFIG.supabaseURL.replace(/\/$/,"")+
+"/rest/v1/"+encodeURIComponent(CONFIG.table)+"?"+params.toString();
 
-  const response=await fetch(endpoint,{
-    method:"GET",
-    headers:{
-      "apikey":CONFIG.supabaseKey,
-      "Authorization":"Bearer "+CONFIG.supabaseKey,
-      "Accept":"application/json",
-      "Range-Unit":"items",
-      "Range":start+"-"+end,
-      "Prefer":"count=exact"
-    }
-  });
+const response=await fetch(endpoint,{
+method:"GET",
+headers:{
+"apikey":CONFIG.supabaseKey,
+"Authorization":"Bearer "+CONFIG.supabaseKey,
+"Accept":"application/json",
+"Range-Unit":"items",
+"Range":start+"-"+end,
+"Prefer":"count=exact"
+}
+});
 
-  if(!response.ok){
-    let detail="";
-    try{
-      const errorData=await response.json();
-      detail=errorData.message||errorData.details||errorData.hint||"";
-    }catch{}
+if(!response.ok){
+let detail="";
+try{
+const errorData=await response.json();
+detail=errorData.message||errorData.details||errorData.hint||"";
+}catch{}
 
-    if(response.status===401||response.status===403){
-      throw new Error("Supabase permission denied. Check your publishable key, table permissions and SELECT RLS policy.");
-    }
-    if(response.status===404){
-      throw new Error("Supabase table not found. Check that the table name is websites.");
-    }
-    throw new Error("Supabase error ("+response.status+")"+(detail?": "+detail:""));
-  }
-
-  const rows=await response.json();
-  const contentRange=response.headers.get("content-range");
-  let total=rows.length;
-
-  if(contentRange&&contentRange.includes("/")){
-    const value=contentRange.split("/").pop();
-    if(value!=="*")total=Number(value);
-  }
-
-  const results=rows
-    .filter(row=>row&&typeof row.url==="string")
-    .map(row=>{
-      const url=safeURL(row.url);
-      if(url==="#")return null;
-      const domain=getDomain(url);
-      return {
-        title:domain,
-        url,
-        description:"Visit "+domain+" — discovered through Wareligent Search.",
-        label:"Wareligent Website",
-        source:"Wareligent",
-        favicon:getFavicon(url)
-      };
-    })
-    .filter(Boolean);
-
-  return {results,total:Number.isFinite(total)?total:results.length};
+if(response.status===401||response.status===403){
+throw new Error("Supabase permission denied. Check your publishable key and table permissions.");
+}
+if(response.status===404){
+throw new Error("Supabase table not found. Check that the table name is websites.");
+}
+throw new Error("Supabase error ("+response.status+")"+(detail?": "+detail:""));
 }
 
-/* GET RESULTS */
+const rows=await response.json();
+const contentRange=response.headers.get("content-range");
+let total=rows.length;
+
+if(contentRange&&contentRange.includes("/")){
+const value=contentRange.split("/").pop();
+if(value!=="*")total=Number(value);
+}
+
+const results=rows.map(row=>{
+if(!row||typeof row.url!=="string")return null;
+const url=safeURL(row.url);
+if(url==="#")return null;
+const domain=getDomain(url);
+return{
+title:domain,
+url,
+description:"Visit "+domain+" — discovered through Wareligent Search.",
+label:"Wareligent Website",
+source:"Wareligent",
+favicon:getFavicon(url),
+isExternal:false
+};
+}).filter(Boolean);
+
+return{results,total:Number.isFinite(total)?total:results.length};
+}
+
+/* GET RESULTS
+   External links are created FIRST.
+   Supabase failure will NOT hide external cards.
+*/
 async function getResults(query,type,page){
-  if(type==="web"){
-    const database=await searchSupabase(query,page);
-    const engines=page===1?externalResults(query,"web"):[];
-    return {
-      results:[...database.results,...engines],
-      total:database.total,
-      external:false,
-      providerCount:engines.length
-    };
-  }
+const engines=externalResults(query,type);
 
-  return {
-    results:externalResults(query,type),
-    total:4,
-    external:true
-  };
+if(type!=="web"){
+return{
+results:engines,
+total:0,
+databaseTotal:0,
+externalOnly:true,
+databaseError:null
+};
 }
 
-/* RENDER RESULTS */
-function renderResults(items,total,external=false){
-  const list=$("resultList");
-  const pages=$("pages");
-  pages.innerHTML="";
+let database={results:[],total:0};
+let databaseError=null;
 
-  if(!items.length){
-    list.innerHTML=`
-      <div class="empty">
-        <strong>No websites found</strong>
-        Try another search phrase or check your database.
-      </div>`;
-    return;
-  }
+try{
+database=await searchSupabase(query,page);
+}catch(error){
+databaseError=error.message;
+}
 
-  list.innerHTML=items.map((item,index)=>{
-    const url=safeURL(item.url||item.link||"#");
-    const domain=getDomain(url);
-    const favicon=safeURL(item.favicon||getFavicon(url));
+const combined=page===1
+?[...engines,...database.results]
+:database.results;
 
-    return `
-      <article class="result-item" style="animation-delay:${index*60}ms">
-        <div class="result-url">
-          <span class="result-favicon">
-            ${favicon!=="#"?`<img src="${favicon}" alt="" onerror="this.style.display='none'">`:"🌐"}
-          </span>
-          <span>${escapeHTML(item.source||domain)} · ${escapeHTML(domain)}</span>
-        </div>
-        <h2 class="result-title">
-          <a href="${url}" target="_blank" rel="noopener noreferrer">
-            ${escapeHTML(item.title||"Untitled result")}
-          </a>
-        </h2>
-        <p class="result-desc">${escapeHTML(item.description||item.snippet||"No description available.")}</p>
-        ${item.label?`<span class="result-label">${escapeHTML(item.label)}</span>`:""}
-        <div class="result-actions">
-          <button type="button" data-copy="${escapeHTML(url)}">Copy link</button>
-          <button type="button" data-share="${escapeHTML(url)}">Share</button>
-        </div>
-      </article>`;
-  }).join("");
+return{
+results:combined,
+total:database.total,
+databaseTotal:database.total,
+externalOnly:false,
+providerCount:page===1?engines.length:0,
+databaseError
+};
+}
 
-  if(external){
-    pages.innerHTML='<button class="page active">External search</button>';
-    return;
-  }
+/* RESULT RENDER */
+function renderResults(items,total,externalOnly=false){
+const list=$("resultList");
+const pages=$("pages");
+pages.innerHTML="";
 
-  const totalPages=Math.ceil(total/CONFIG.resultsPerPage);
-  if(totalPages>1){
-    pages.innerHTML=`
-      <button class="page" id="prevPage" ${currentPage<=1?"disabled":""}>←</button>
-      <button class="page active">${currentPage}</button>
-      <button class="page" id="nextPage" ${currentPage>=totalPages?"disabled":""}>→</button>`;
+if(!items.length){
+list.innerHTML=`
+<div class="empty">
+<strong>No results found</strong>
+Try another search phrase.
+</div>`;
+return;
+}
 
-    if($("prevPage")){
-      $("prevPage").onclick=()=>{
-        if(currentPage>1)search(currentQuery,currentType,currentPage-1);
-      };
-    }
-    if($("nextPage")){
-      $("nextPage").onclick=()=>{
-        if(currentPage<totalPages)search(currentQuery,currentType,currentPage+1);
-      };
-    }
-  }
+list.innerHTML=items.map((item,index)=>{
+const url=safeURL(item.url||item.link||"#");
+const domain=getDomain(url);
+const favicon=safeURL(item.favicon||getFavicon(url));
+
+return`
+<article class="result-item" style="animation-delay:${index*60}ms">
+<div class="result-url">
+<span class="result-favicon">
+${favicon!=="#"?`<img src="${favicon}" alt="" onerror="this.style.display='none'">`:"🌐"}
+</span>
+<span>${escapeHTML(item.source||domain)} · ${escapeHTML(domain)}</span>
+</div>
+<h2 class="result-title">
+<a href="${url}" target="_blank" rel="noopener noreferrer">${escapeHTML(item.title||"Untitled result")}</a>
+</h2>
+<p class="result-desc">${escapeHTML(item.description||item.snippet||"No description available.")}</p>
+${item.label?`<span class="result-label">${escapeHTML(item.label)}</span>`:""}
+<div class="result-actions">
+<button type="button" data-copy="${escapeHTML(url)}">Copy link</button>
+<button type="button" data-share="${escapeHTML(url)}">Share</button>
+</div>
+</article>`;
+}).join("");
+
+if(externalOnly){
+pages.innerHTML='<button class="page active" type="button">Search links</button>';
+return;
+}
+
+const totalPages=Math.ceil(total/CONFIG.resultsPerPage);
+
+if(totalPages>1){
+pages.innerHTML=`
+<button class="page" id="prevPage" ${currentPage<=1?"disabled":""}>←</button>
+<button class="page active">${currentPage}</button>
+<button class="page" id="nextPage" ${currentPage>=totalPages?"disabled":""}>→</button>`;
+
+if($("prevPage")){
+$("prevPage").onclick=()=>{
+if(currentPage>1)search(currentQuery,currentType,currentPage-1);
+};
+}
+if($("nextPage")){
+$("nextPage").onclick=()=>{
+if(currentPage<totalPages)search(currentQuery,currentType,currentPage+1);
+};
+}
+}
 }
 
 /* RELATED SEARCHES */
 function renderRelated(){
-  const items=[
-    currentQuery+" information",
-    currentQuery+" latest news",
-    currentQuery+" images",
-    currentQuery+" facts"
-  ];
-  $("relatedList").innerHTML=items.map(item=>`
-    <div class="related-item" data-related="${escapeHTML(item)}">
-      <span>${escapeHTML(item)}</span><span>›</span>
-    </div>`).join("");
+const items=[
+currentQuery+" information",
+currentQuery+" latest news",
+currentQuery+" images",
+currentQuery+" facts"
+];
+$("relatedList").innerHTML=items.map(item=>`
+<div class="related-item" data-related="${escapeHTML(item)}">
+<span>${escapeHTML(item)}</span><span>›</span>
+</div>`).join("");
 }
 
 /* MAIN SEARCH */
 async function search(query,type="web",page=1){
-  query=query.trim();
-  if(!query){
-    $("searchInput").focus();
-    notify("Type something to search.");
-    return;
-  }
+query=query.trim();
+if(!query){
+$("searchInput").focus();
+notify("Type something to search.");
+return;
+}
 
-  const request=++requestNumber;
-  currentQuery=query;
-  currentType=type;
-  currentPage=Math.max(1,page);
+const request=++requestNumber;
+currentQuery=query;
+currentType=type;
+currentPage=Math.max(1,page);
 
-  $("searchInput").value=query;
-  $("clearBtn").style.display="grid";
-  $("suggestions").classList.remove("open");
-  saveHistory(query);
+$("searchInput").value=query;
+$("clearBtn").style.display="grid";
+$("suggestions").classList.remove("open");
+saveHistory(query);
 
-  $("results").classList.add("show");
-  $("loading").style.display="block";
-  $("resultList").innerHTML="";
-  $("pages").innerHTML="";
-  $("meta").textContent="";
+$("results").classList.add("show");
+$("loading").style.display="block";
+$("resultList").innerHTML="";
+$("pages").innerHTML="";
+$("meta").textContent="";
 
-  document.querySelectorAll(".tab").forEach(tab=>{
-    tab.classList.toggle("active",tab.dataset.type===type);
-  });
+document.querySelectorAll(".tab").forEach(tab=>{
+tab.classList.toggle("active",tab.dataset.type===type);
+});
 
-  renderRelated();
-  $("results").scrollIntoView({behavior:"smooth",block:"start"});
+renderRelated();
+$("results").scrollIntoView({behavior:"smooth",block:"start"});
 
-  try{
-    const data=await getResults(query,type,currentPage);
-    if(request!==requestNumber)return;
+try{
+const data=await getResults(query,type,currentPage);
+if(request!==requestNumber)return;
 
-    const items=data.results||[];
-    currentTotal=data.total||0;
-    renderResults(items,currentTotal,Boolean(data.external));
+const items=data.results||[];
+currentTotal=data.total||0;
 
-    if(data.external){
-      $("meta").textContent="External search links · "+type;
-    }else{
-      $("meta").textContent=
-        currentTotal+" Wareligent websites · "+
-        (data.providerCount||0)+" external search engines";
-    }
-  }catch(error){
-    if(request!==requestNumber)return;
-    $("resultList").innerHTML=`
-      <div class="empty">
-        <strong>Search unavailable</strong>
-        ${escapeHTML(error.message)}
-      </div>`;
-    $("meta").textContent="Connection error";
-  }finally{
-    if(request===requestNumber)$("loading").style.display="none";
-  }
+renderResults(items,currentTotal,Boolean(data.externalOnly));
+
+if(data.externalOnly){
+$("meta").textContent="4 search links · "+type;
+}else{
+const websiteText=data.databaseError
+?"Wareligent database unavailable"
+:data.databaseTotal+" Wareligent websites";
+
+$("meta").textContent=websiteText+" · "+(data.providerCount||0)+" search engines";
+
+if(data.databaseError){
+const note=document.createElement("div");
+note.style.cssText="font-size:12px;color:var(--muted);padding:10px 0";
+note.textContent="Database notice: "+data.databaseError;
+$("resultList").appendChild(note);
+}
+}
+}catch(error){
+if(request!==requestNumber)return;
+$("resultList").innerHTML=`
+<div class="empty">
+<strong>Search unavailable</strong>
+${escapeHTML(error.message)}
+</div>`;
+$("meta").textContent="Connection error";
+}finally{
+if(request===requestNumber)$("loading").style.display="none";
+}
 }
 
 /* SUGGESTIONS */
 function showSuggestions(){
-  const query=$("searchInput").value.trim().toLowerCase();
-  let values=getHistory();
+const query=$("searchInput").value.trim().toLowerCase();
+let values=getHistory();
 
-  if(query){
-    values=[
-      $("searchInput").value.trim(),
-      ...values.filter(x=>x.toLowerCase().includes(query))
-    ];
-  }
+if(query){
+values=[$("searchInput").value.trim(),...values.filter(x=>x.toLowerCase().includes(query))];
+}
 
-  values=[...new Set(values)].slice(0,6);
-  const box=$("suggestions");
+values=[...new Set(values)].slice(0,6);
+const box=$("suggestions");
 
-  if(!values.length){
-    box.classList.remove("open");
-    return;
-  }
+if(!values.length){
+box.classList.remove("open");
+return;
+}
 
-  box.innerHTML=values.map(value=>`
-    <div class="suggestion" data-query="${escapeHTML(value)}">
-      ◷ <span>${escapeHTML(value)}</span>
-    </div>`).join("");
-  box.classList.add("open");
+box.innerHTML=values.map(value=>`
+<div class="suggestion" data-query="${escapeHTML(value)}">
+◷ <span>${escapeHTML(value)}</span>
+</div>`).join("");
+box.classList.add("open");
 }
 
 /* SEARCH EVENTS */
 $("searchForm").addEventListener("submit",e=>{
-  e.preventDefault();
-  search($("searchInput").value);
+e.preventDefault();
+search($("searchInput").value);
 });
 
 $("searchBtn").onclick=()=>search($("searchInput").value);
 
 $("luckyBtn").onclick=()=>{
-  const topics=[
-    "Amazing discoveries in science",
-    "Interesting facts about space",
-    "Future technology",
-    "Beautiful places around the world",
-    "Learn something new today"
-  ];
-  const q=$("searchInput").value.trim()||
-    topics[Math.floor(Math.random()*topics.length)];
-  $("searchInput").value=q;
-  search(q);
+const topics=[
+"Amazing discoveries in science",
+"Interesting facts about space",
+"Future technology",
+"Beautiful places around the world",
+"Learn something new today"
+];
+const q=$("searchInput").value.trim()||
+topics[Math.floor(Math.random()*topics.length)];
+$("searchInput").value=q;
+search(q);
 };
 
 $("searchInput").addEventListener("input",()=>{
-  $("clearBtn").style.display=$("searchInput").value?"grid":"none";
-  showSuggestions();
+$("clearBtn").style.display=$("searchInput").value?"grid":"none";
+showSuggestions();
 });
 $("searchInput").addEventListener("focus",showSuggestions);
 
 $("clearBtn").onclick=()=>{
-  $("searchInput").value="";
-  $("clearBtn").style.display="none";
-  $("suggestions").classList.remove("open");
-  $("searchInput").focus();
+$("searchInput").value="";
+$("clearBtn").style.display="none";
+$("suggestions").classList.remove("open");
+$("searchInput").focus();
 };
 
 $("suggestions").onclick=e=>{
-  const row=e.target.closest(".suggestion");
-  if(row)search(row.dataset.query);
+const row=e.target.closest(".suggestion");
+if(row)search(row.dataset.query);
 };
 
 document.addEventListener("click",e=>{
-  if(!e.target.closest(".search-shell"))$("suggestions").classList.remove("open");
+if(!e.target.closest(".search-shell"))$("suggestions").classList.remove("open");
 });
 
 document.querySelectorAll(".category").forEach(button=>{
-  button.onclick=()=>search(button.dataset.query);
+button.onclick=()=>search(button.dataset.query);
 });
 
 document.querySelectorAll(".tab").forEach(button=>{
-  button.onclick=()=>{
-    if(currentQuery)search(currentQuery,button.dataset.type);
-    else notify("Search something first.");
-  };
+button.onclick=()=>{
+if(currentQuery)search(currentQuery,button.dataset.type);
+else notify("Search something first.");
+};
 });
 
 /* COPY & SHARE */
 $("resultList").addEventListener("click",async e=>{
-  const copy=e.target.closest("[data-copy]");
-  const share=e.target.closest("[data-share]");
+const copy=e.target.closest("[data-copy]");
+const share=e.target.closest("[data-share]");
 
-  if(copy){
-    try{
-      await navigator.clipboard.writeText(copy.dataset.copy);
-      notify("Link copied!");
-    }catch{notify("Unable to copy link.")}
-  }
+if(copy){
+try{
+await navigator.clipboard.writeText(copy.dataset.copy);
+notify("Link copied!");
+}catch{notify("Unable to copy link.");}
+}
 
-  if(share){
-    const url=share.dataset.share;
-    if(navigator.share){
-      try{await navigator.share({url})}catch{}
-    }else{
-      try{
-        await navigator.clipboard.writeText(url);
-        notify("Link copied!");
-      }catch{notify("Unable to share.")}
-    }
-  }
+if(share){
+const url=share.dataset.share;
+if(navigator.share){
+try{await navigator.share({url});}catch{}
+}else{
+try{
+await navigator.clipboard.writeText(url);
+notify("Link copied!");
+}catch{notify("Unable to share.");}
+}
+}
 });
 
 $("relatedList").onclick=e=>{
-  const item=e.target.closest("[data-related]");
-  if(item)search(item.dataset.related);
+const item=e.target.closest("[data-related]");
+if(item)search(item.dataset.related);
 };
 
 $("historyList").onclick=e=>{
-  const item=e.target.closest("[data-history]");
-  if(item){
-    search(item.dataset.history);
-    closeDrawer();
-  }
+const item=e.target.closest("[data-history]");
+if(item){
+search(item.dataset.history);
+closeDrawer();
+}
 };
 
 /* HISTORY BUTTON */
 $("historyBtn").onclick=()=>{
-  const history=getHistory();
-  if(!history.length){
-    notify("No recent searches yet.");
-    return;
-  }
-  $("searchInput").value=history[0];
-  $("searchInput").focus();
-  showSuggestions();
+const history=getHistory();
+if(!history.length){
+notify("No recent searches yet.");
+return;
+}
+$("searchInput").value=history[0];
+$("searchInput").focus();
+showSuggestions();
 };
 
 /* THEME */
 function systemDark(){
-  return window.matchMedia&&
-    window.matchMedia("(prefers-color-scheme: dark)").matches;
+return window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;
 }
 
 function applyTheme(mode){
-  const dark=mode==="dark"||(mode==="system"&&systemDark());
-  document.body.classList.toggle("dark",dark);
-  $("themeBtn").textContent=dark?"☀":"☾";
+const dark=mode==="dark"||(mode==="system"&&systemDark());
+document.body.classList.toggle("dark",dark);
+$("themeBtn").textContent=dark?"☀":"☾";
 
-  try{localStorage.setItem("wareligent_theme",mode)}catch{}
+try{localStorage.setItem("wareligent_theme",mode);}catch{}
 
-  document.querySelectorAll('input[name="theme"]').forEach(input=>{
-    input.checked=input.value===mode;
-  });
+document.querySelectorAll('input[name="theme"]').forEach(input=>{
+input.checked=input.value===mode;
+});
 }
 
 function toggleTheme(){
-  const dark=document.body.classList.contains("dark");
-  applyTheme(dark?"light":"dark");
+const dark=document.body.classList.contains("dark");
+applyTheme(dark?"light":"dark");
 }
 
 $("themeBtn").onclick=toggleTheme;
 
 $("themeToggle").onclick=()=>{
-  $("themeSub").classList.toggle("open");
-  $("themeArrow").textContent=$("themeSub").classList.contains("open")?"⌃":"⌄";
+$("themeSub").classList.toggle("open");
+$("themeArrow").textContent=$("themeSub").classList.contains("open")?"⌃":"⌄";
 };
 
 $("settingsToggle").onclick=()=>{
-  $("settingsSub").classList.toggle("open");
-  $("settingsArrow").textContent=$("settingsSub").classList.contains("open")?"⌃":"⌄";
+$("settingsSub").classList.toggle("open");
+$("settingsArrow").textContent=$("settingsSub").classList.contains("open")?"⌃":"⌄";
 };
 
 document.querySelectorAll('input[name="theme"]').forEach(input=>{
-  input.addEventListener("change",()=>applyTheme(input.value));
+input.addEventListener("change",()=>applyTheme(input.value));
 });
 
 let savedTheme="light";
-try{savedTheme=localStorage.getItem("wareligent_theme")||"light"}catch{}
+try{savedTheme=localStorage.getItem("wareligent_theme")||"light";}catch{}
 applyTheme(savedTheme);
 
 if(window.matchMedia){
-  window.matchMedia("(prefers-color-scheme: dark)")
-    .addEventListener?.("change",()=>{
-      let mode="light";
-      try{mode=localStorage.getItem("wareligent_theme")||"light"}catch{}
-      if(mode==="system")applyTheme("system");
-    });
+window.matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change",()=>{
+let mode="light";
+try{mode=localStorage.getItem("wareligent_theme")||"light";}catch{}
+if(mode==="system")applyTheme("system");
+});
 }
 
 /* DRAWER */
 function openDrawer(){
-  $("drawer").classList.add("open");
-  $("overlay").classList.add("open");
-  renderHistory();
+$("drawer").classList.add("open");
+$("overlay").classList.add("open");
+renderHistory();
 }
 
 function closeDrawer(){
-  $("drawer").classList.remove("open");
-  $("overlay").classList.remove("open");
+$("drawer").classList.remove("open");
+$("overlay").classList.remove("open");
 }
 
 $("menuBtn").onclick=openDrawer;
@@ -1035,84 +939,84 @@ $("closeDrawer").onclick=closeDrawer;
 $("overlay").onclick=closeDrawer;
 
 $("drawerHistory").onclick=()=>{
-  const history=getHistory();
-  closeDrawer();
-  if(history.length){
-    $("searchInput").value=history[0];
-    search(history[0]);
-  }else notify("No search history.");
+const history=getHistory();
+closeDrawer();
+if(history.length){
+$("searchInput").value=history[0];
+search(history[0]);
+}else notify("No search history.");
 };
 
 document.querySelectorAll("[data-info]").forEach(button=>{
-  button.onclick=()=>notify(button.dataset.info+" feature coming soon.");
+button.onclick=()=>notify(button.dataset.info+" feature coming soon.");
 });
 
 $("clearHistory").onclick=()=>{
-  try{localStorage.removeItem("wareligent_history")}catch{}
-  renderHistory();
-  notify("Search history cleared.");
+try{localStorage.removeItem("wareligent_history");}catch{}
+renderHistory();
+notify("Search history cleared.");
 };
 
 $("drawerPrivacy").onclick=()=>{
-  closeDrawer();
-  notify("Privacy information coming soon.");
+closeDrawer();
+notify("Privacy information coming soon.");
 };
 
 /* VOICE SEARCH */
 $("voiceBtn").onclick=()=>{
-  const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
 
-  if(!SpeechRecognition){
-    notify("Voice search is not supported in this browser.");
-    return;
-  }
+if(!SpeechRecognition){
+notify("Voice search is not supported in this browser.");
+return;
+}
 
-  const recognition=new SpeechRecognition();
-  recognition.lang="bn-BD";
-  recognition.interimResults=false;
-  recognition.maxAlternatives=1;
-  const mic=$("voiceBtn");
+const recognition=new SpeechRecognition();
+recognition.lang="bn-BD";
+recognition.interimResults=false;
+recognition.maxAlternatives=1;
+const mic=$("voiceBtn");
 
-  recognition.onstart=()=>{
-    mic.classList.add("recording");
-    notify("Listening...");
-  };
+recognition.onstart=()=>{
+mic.classList.add("recording");
+notify("Listening...");
+};
 
-  recognition.onresult=e=>{
-    const spoken=e.results[0][0].transcript;
-    $("searchInput").value=spoken;
-    search(spoken);
-  };
+recognition.onresult=e=>{
+const spoken=e.results[0][0].transcript;
+$("searchInput").value=spoken;
+search(spoken);
+};
 
-  recognition.onerror=()=>notify("Voice recognition unavailable.");
-  recognition.onend=()=>mic.classList.remove("recording");
+recognition.onerror=()=>notify("Voice recognition unavailable.");
+recognition.onend=()=>mic.classList.remove("recording");
 
-  try{recognition.start()}
-  catch{
-    mic.classList.remove("recording");
-    notify("Microphone could not start.");
-  }
+try{recognition.start();}
+catch{
+mic.classList.remove("recording");
+notify("Microphone could not start.");
+}
 };
 
 /* NAVIGATION */
 $("homeLink").onclick=e=>{
-  e.preventDefault();
-  $("results").classList.remove("show");
-  window.scrollTo({top:0,behavior:"smooth"});
+e.preventDefault();
+$("results").classList.remove("show");
+window.scrollTo({top:0,behavior:"smooth"});
 };
 
 $("privacyBtn").onclick=e=>{
-  e.preventDefault();
-  notify("Privacy information coming soon.");
+e.preventDefault();
+notify("Privacy information coming soon.");
 };
 
 $("year").textContent=new Date().getFullYear();
 
 document.addEventListener("keydown",e=>{
-  if(e.key==="Escape"){
-    closeDrawer();
-    $("suggestions").classList.remove("open");
-  }
+if(e.key==="Escape"){
+closeDrawer();
+$("suggestions").classList.remove("open");
+}
 });
 
 /* INITIALIZE */
