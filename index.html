@@ -229,17 +229,45 @@ button{color:inherit}
 @keyframes micPulse{
   50%{box-shadow:0 0 0 8px #ff6b7b30}
 }
+
+/* UPDATED SEARCH BUTTON */
 .search-submit{
   width:51px;height:48px;
-  border:0;border-radius:12px;
-  background:var(--blue);color:white;
-  font-size:23px;
-  transition:.25s;
+  flex-shrink:0;
+  display:grid;
+  place-items:center;
+  border:1px solid #0866ff;
+  border-radius:13px;
+  background:linear-gradient(135deg,#1675ff,#0755df);
+  color:white;
+  box-shadow:0 5px 13px rgba(8,102,255,.28);
+  transition:
+    background .25s,
+    box-shadow .25s,
+    transform .25s,
+    border-color .25s;
+}
+.search-submit svg{
+  width:23px;height:23px;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:2;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  transition:transform .25s;
 }
 .search-submit:hover{
-  background:#004bc7;
-  transform:scale(1.05);
-  box-shadow:0 5px 15px #0866ff55;
+  background:linear-gradient(135deg,#398aff,#004bc7);
+  border-color:#398aff;
+  box-shadow:0 8px 20px rgba(8,102,255,.42);
+  transform:translateY(-2px);
+}
+.search-submit:hover svg{
+  transform:translateX(3px);
+}
+.search-submit:active{
+  transform:scale(.91);
+  box-shadow:0 2px 7px rgba(8,102,255,.3);
 }
 .suggestions{
   display:none;
@@ -330,15 +358,6 @@ button{color:inherit}
   animation:appear .35s ease;
 }
 .results.show{display:block}
-.result-search{
-  width:min(740px,100%);
-  margin-bottom:25px;
-  border:1px solid var(--line);
-  box-shadow:0 4px 15px #17243b09;
-}
-.result-search .search-submit{
-  width:45px;height:43px;
-}
 .result-layout{
   display:grid;
   grid-template-columns:minmax(0,760px) minmax(220px,1fr);
@@ -518,9 +537,7 @@ body.dark .result-title{color:#91b6ff}
   font-size:21px;transition:.2s;
 }
 .drawer-close:hover{background:var(--surface2);transform:rotate(90deg)}
-.profile{
-  text-align:center;padding:24px 0 19px;
-}
+.profile{text-align:center;padding:24px 0 19px}
 .profile-circle{
   width:76px;height:76px;
   border-radius:50%;background:#929292;
@@ -554,13 +571,8 @@ body.dark .result-title{color:#91b6ff}
   font-size:19px;flex-shrink:0;
 }
 .drawer-item .arrow{margin-left:auto;color:var(--muted)}
-.drawer-separator{
-  height:1px;background:var(--line);
-  margin:13px 0;
-}
-.drawer-sub{
-  display:none;padding:4px 0 8px 36px;
-}
+.drawer-separator{height:1px;background:var(--line);margin:13px 0}
+.drawer-sub{display:none;padding:4px 0 8px 36px}
 .drawer-sub.open{display:block;animation:appear .2s}
 .theme-choice{
   display:flex;align-items:center;
@@ -569,9 +581,7 @@ body.dark .result-title{color:#91b6ff}
   cursor:pointer;border-radius:9px;
 }
 .theme-choice:hover{background:var(--surface2)}
-.theme-choice input{
-  accent-color:#1683a5;width:16px;height:16px;
-}
+.theme-choice input{accent-color:#1683a5;width:16px;height:16px}
 .drawer-note{
   margin-top:25px;padding:14px;
   background:var(--surface2);
@@ -605,8 +615,6 @@ body.dark .result-title{color:#91b6ff}
 /* DARK MODE */
 body.dark .result-desc{color:#b9c6da}
 body.dark .search-box{box-shadow:0 12px 40px #0005}
-body.dark .result-search .search-box{background:#fff}
-body.dark .result-search .search-box input{color:#17243b}
 body.dark .page.active{background:var(--blue);color:white}
 
 /* RESPONSIVE */
@@ -632,6 +640,7 @@ body.dark .page.active{background:var(--blue);color:white}
   .search-symbol{font-size:21px}
   .small-control{width:34px;height:36px}
   .search-submit{width:43px;height:43px;border-radius:11px}
+  .search-submit svg{width:21px;height:21px}
   .hero-actions{gap:8px}
   .hero-btn{padding:11px 14px;font-size:11px}
   .category-row{gap:8px;margin-top:34px}
@@ -639,7 +648,6 @@ body.dark .page.active{background:var(--blue);color:white}
   .hero-bottom{bottom:16px;font-size:10px}
   .info-chip{right:12px;bottom:50px;font-size:11px}
   .results{width:calc(100% - 30px);margin:25px auto 50px}
-  .result-search{margin-bottom:22px}
   .result-head{align-items:flex-start}
   .tabs{width:100%;padding-bottom:4px}
   .tab{padding:9px 11px;font-size:12px}
@@ -698,15 +706,18 @@ body.dark .page.active{background:var(--blue);color:white}
           <button type="button" class="small-control voice-btn"
             id="voiceBtn" title="Voice search" aria-label="Voice search">
             <svg viewBox="0 0 24 24" aria-hidden="true">
-              <rect x="9" y="2.5" width="6" height="12"
-                rx="3"></rect>
+              <rect x="9" y="2.5" width="6" height="12" rx="3"></rect>
               <path d="M5.5 11.5a6.5 6.5 0 0 0 13 0"></path>
               <path d="M12 18v3.5M9 21.5h6"></path>
             </svg>
           </button>
 
-          <button type="submit" class="search-submit"
-            aria-label="Search">→</button>
+          <button type="submit" class="search-submit" aria-label="Search">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 12h14"></path>
+              <path d="m13 5 7 7-7 7"></path>
+            </svg>
+          </button>
         </div>
       </form>
       <div class="suggestions" id="suggestions"></div>
@@ -740,11 +751,7 @@ body.dark .page.active{background:var(--blue);color:white}
 <main>
 <section class="results" id="results">
 
-  <form class="result-search search-box" id="resultSearchForm">
-    <span class="search-symbol">⌕</span>
-    <input id="resultInput" type="search" placeholder="Search the web...">
-    <button class="search-submit" type="submit" aria-label="Search">→</button>
-  </form>
+  <!-- SECOND SEARCH BAR REMOVED -->
 
   <div class="result-layout">
     <div>
@@ -1206,7 +1213,6 @@ async function search(query,type="web",page=1){
   currentPage=Math.max(1,page);
 
   $("searchInput").value=query;
-  $("resultInput").value=query;
   $("clearBtn").style.display="grid";
   $("suggestions").classList.remove("open");
 
@@ -1293,11 +1299,6 @@ function showSuggestions(){
 $("searchForm").addEventListener("submit",e=>{
   e.preventDefault();
   search($("searchInput").value);
-});
-
-$("resultSearchForm").addEventListener("submit",e=>{
-  e.preventDefault();
-  search($("resultInput").value,currentType,1);
 });
 
 $("searchBtn").onclick=()=>{
