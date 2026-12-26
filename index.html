@@ -1,943 +1,1051 @@
-
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#ffffff">
-<title>WARELIGENT — Search</title>
-
+<meta name="theme-color" content="#101d32">
+<meta name="description" content="Wareligent Search — discover more of the web.">
+<title>WARELIGENT — Search the Web</title>
+<link rel="icon" href="logo.png">
 <style>
-:root{
-  --bg:#ffffff;
-  --surface:#ffffff;
-  --soft:#f5f7fb;
-  --text:#202124;
-  --muted:#70757a;
-  --border:#e5e8ef;
-  --blue:#1769e0;
-  --blue2:#0d55c7;
-  --shadow:0 5px 25px rgba(20,40,80,.08);
-}
-body.dark{
-  --bg:#101318;
-  --surface:#181d25;
-  --soft:#202733;
-  --text:#edf1f7;
-  --muted:#a6afbd;
-  --border:#303947;
-  --blue:#75aaff;
-  --blue2:#4488ed;
-  --shadow:0 5px 25px rgba(0,0,0,.2);
+:root {
+  --blue:#2563eb;
+  --blue2:#4c83ff;
+  --bg:#f7f9fc;
+  --surface:#fff;
+  --ink:#17243b;
+  --muted:#748198;
+  --line:#e7ebf2;
+  --shadow:0 12px 40px rgba(20,40,80,.10);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{
-  margin:0;background:var(--bg);color:var(--text);
-  font-family:Arial,Helvetica,sans-serif;
-  min-height:100vh;transition:.25s;
+  margin:0;
+  font-family:Inter,"Segoe UI",Arial,sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+  min-height:100vh;
 }
 button,input{font:inherit}
 button{cursor:pointer}
-a{color:inherit;text-decoration:none}
+a{text-decoration:none;color:inherit}
 button:focus-visible,a:focus-visible,input:focus-visible{
-  outline:3px solid #8bb8ff;outline-offset:3px
+  outline:3px solid #75a2ff;
+  outline-offset:3px;
 }
+button{ -webkit-tap-highlight-color:transparent }
 
-/* Header */
-.topbar{
-  height:66px;display:flex;align-items:center;
-  justify-content:space-between;padding:0 5%;
-  border-bottom:1px solid var(--border);
-  background:var(--surface);position:sticky;top:0;z-index:20;
+/* HEADER */
+.header{
+  position:absolute;
+  top:0;left:0;width:100%;
+  height:76px;
+  padding:0 clamp(18px,5vw,75px);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  z-index:10;
+  color:white;
 }
 .brand{
-  display:flex;align-items:center;gap:9px;
-  font-size:23px;font-weight:800;letter-spacing:-1px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-size:22px;
+  font-weight:800;
+  letter-spacing:-.7px;
 }
-.brand-mark{
-  width:35px;height:35px;border-radius:11px;
-  display:grid;place-items:center;color:white;
-  font-size:22px;font-weight:900;
-  background:linear-gradient(135deg,#1674ef,#43b8e8);
-  box-shadow:0 4px 12px #1769e044;
-}
-.brand span{color:var(--blue)}
-.header-actions{display:flex;align-items:center;gap:10px}
-.icon-btn{
-  width:40px;height:40px;border:1px solid var(--border);
-  border-radius:50%;background:var(--surface);
-  color:var(--text);display:grid;place-items:center;
-  font-size:18px;transition:.2s;
-}
-.icon-btn:hover{border-color:var(--blue);color:var(--blue);transform:translateY(-2px)}
-.menu-btn{display:none}
-
-/* Homepage */
-.home{
-  min-height:calc(100vh - 66px);
-  display:flex;flex-direction:column;align-items:center;
-  justify-content:center;padding:40px 20px 80px;
-  position:relative;overflow:hidden;
-  background:
-    linear-gradient(180deg,rgba(255,255,255,.80),rgba(255,255,255,.94)),
-    url("https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=2000&q=85")
-    center/cover;
-}
-body.dark .home{
-  background:
-    linear-gradient(180deg,rgba(10,16,27,.76),rgba(10,16,27,.96)),
-    url("https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=2000&q=85")
-    center/cover;
-}
-.home-inner{width:min(760px,100%);text-align:center}
-.home-logo{
-  font-size:clamp(42px,8vw,68px);font-weight:800;
-  letter-spacing:-3px;margin:0 0 8px;
-}
-.home-logo span{color:var(--blue)}
-.tagline{color:var(--muted);font-size:15px;margin-bottom:30px}
-.search-wrap{
-  width:100%;height:58px;background:var(--surface);
-  border:1px solid var(--border);border-radius:35px;
-  display:flex;align-items:center;padding:0 10px 0 20px;
-  box-shadow:var(--shadow);transition:.25s;
-}
-.search-wrap:focus-within{
-  border-color:var(--blue);box-shadow:0 5px 25px #1769e022;
-}
-.search-symbol{font-size:20px;color:var(--muted);margin-right:12px}
-.search-input{
-  flex:1;min-width:0;border:0;outline:none!important;
-  background:transparent;color:var(--text);font-size:16px;
-}
-.search-input::placeholder{color:var(--muted)}
-.search-action{
-  border:0;background:transparent;color:var(--muted);
-  width:39px;height:39px;border-radius:50%;font-size:18px;
-}
-.search-action:hover{background:var(--soft);color:var(--blue)}
-.search-submit{
-  background:var(--blue);color:white;border:1px solid var(--blue);
-  border-radius:25px;padding:11px 21px;font-weight:700;
+.brand img{width:37px;height:37px;object-fit:contain}
+.brand span span{color:#83aaff}
+.header-right{display:flex;align-items:center;gap:12px}
+.header-link{
+  font-size:13px;
+  padding:10px 14px;
+  border-radius:10px;
   transition:.2s;
 }
-.search-submit:hover{background:var(--blue2);transform:scale(1.04)}
-.home-shortcuts{
-  display:flex;justify-content:center;gap:12px;
-  flex-wrap:wrap;margin-top:27px;
+.header-link:hover{background:#ffffff20}
+.icon-btn{
+  width:42px;height:42px;
+  border:1px solid #ffffff45;
+  background:#ffffff16;
+  color:white;
+  border-radius:50%;
+  font-size:18px;
+  transition:.25s;
+  backdrop-filter:blur(12px);
 }
-.shortcut{
-  border:1px solid var(--border);border-radius:25px;
-  background:var(--surface);color:var(--text);
-  padding:10px 17px;transition:.2s;
-}
-.shortcut:hover{border-color:var(--blue);color:var(--blue);transform:translateY(-2px)}
-.home-note{margin-top:50px;color:var(--muted);font-size:12px}
+.icon-btn:hover{background:#ffffff32;transform:translateY(-2px)}
+.menu-btn{display:none}
 
-/* Results */
-.results-page{display:none;min-height:calc(100vh - 66px)}
-.results-page.active{display:block}
-.results-header{
-  padding:22px 5% 0;background:var(--surface);
-  border-bottom:1px solid var(--border);
+/* HERO */
+.hero{
+  min-height:690px;
+  min-height:100svh;
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  padding:110px 20px 75px;
+  color:white;
+  background:
+    linear-gradient(180deg,rgba(8,19,37,.42),rgba(8,19,37,.25) 45%,rgba(8,19,37,.70)),
+    url("https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=2400&q=85")
+    center/cover no-repeat,
+    #172b49;
 }
-.results-search-row{
-  display:flex;align-items:center;gap:28px;
-  max-width:1200px;margin:auto;
+.hero::before{
+  content:"";
+  position:absolute;inset:0;
+  background:radial-gradient(ellipse at 50% 45%,transparent 10%,#07152c55 100%);
+  pointer-events:none;
 }
-.results-search-row .brand{flex-shrink:0}
-.results-search-row .search-wrap{
-  max-width:700px;height:48px;box-shadow:none;
+.hero-content{
+  width:min(100%,850px);
+  text-align:center;
+  position:relative;
+  z-index:1;
+  animation:enter .8s ease both;
 }
-.results-search-row .search-submit{padding:8px 17px}
-.tabs{
-  display:flex;gap:28px;max-width:1200px;
-  margin:20px auto 0;overflow-x:auto;
-  scrollbar-width:none;
+@keyframes enter{
+  from{opacity:0;transform:translateY(22px)}
+  to{opacity:1;transform:translateY(0)}
 }
-.tabs::-webkit-scrollbar{display:none}
-.tab{
-  background:transparent;border:0;border-bottom:3px solid transparent;
-  padding:12px 2px;color:var(--muted);white-space:nowrap;
+.hero-brand{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:13px;
+  margin-bottom:14px;
+}
+.hero-brand img{width:62px;height:62px;object-fit:contain}
+.hero-title{
+  font-size:clamp(39px,7vw,76px);
+  font-weight:850;
+  letter-spacing:-4px;
+  line-height:1;
+}
+.hero-title span{color:#8db4ff}
+.hero-subtitle{
+  font-size:16px;
+  color:#e0e8f6;
+  margin:18px 0 35px;
+  letter-spacing:.2px;
+}
+.search-shell{
+  width:min(100%,760px);
+  margin:auto;
+  position:relative;
+}
+.search-box{
+  min-height:66px;
+  padding:8px 10px 8px 22px;
+  display:flex;
+  align-items:center;
+  gap:13px;
+  border-radius:17px;
+  background:white;
+  color:#17243b;
+  box-shadow:0 12px 40px #0003;
+  transition:.25s;
+}
+.search-box:focus-within{
+  box-shadow:0 15px 48px #0005,0 0 0 3px #83aaff80;
+  transform:translateY(-2px);
+}
+.search-symbol{font-size:25px;color:#73829a}
+.search-box input{
+  flex:1;min-width:0;
+  border:0;outline:0;
+  color:#17243b;
+  background:transparent;
+  font-size:16px;
+}
+.search-box input::placeholder{color:#9aa6b8}
+.search-control{
+  display:flex;align-items:center;gap:5px;
+}
+.small-control{
+  width:39px;height:39px;
+  border:0;border-radius:50%;
+  background:transparent;color:#73829a;
+  font-size:19px;
+  transition:.2s;
+}
+.small-control:hover{background:#edf3ff;color:var(--blue)}
+.clear{display:none}
+.search-submit{
+  height:48px;width:52px;
+  border:0;border-radius:12px;
+  background:var(--blue);
+  color:white;font-size:23px;
+  transition:.25s;
+}
+.search-submit:hover{
+  background:#164fcf;
+  transform:scale(1.04);
+}
+.suggestions{
+  display:none;
+  position:absolute;
+  top:74px;left:0;right:0;
+  background:white;
+  color:#17243b;
+  padding:8px;
+  border-radius:15px;
+  box-shadow:var(--shadow);
+  z-index:20;
+  text-align:left;
+}
+.suggestions.open{display:block;animation:enter .2s}
+.suggestion{
+  padding:12px 14px;
+  display:flex;gap:13px;
+  border-radius:10px;
+  cursor:pointer;
   font-size:14px;
+  color:#65738a;
 }
-.tab.active{color:var(--blue);border-bottom-color:var(--blue);font-weight:700}
-.results-layout{
-  max-width:1200px;margin:0 auto;padding:28px 5%;
-  display:grid;grid-template-columns:minmax(0,760px) 270px;
-  gap:55px;
+.suggestion:hover{background:#f0f5ff;color:var(--blue)}
+.hero-actions{
+  display:flex;justify-content:center;
+  gap:12px;margin-top:20px;
 }
-.results-info{color:var(--muted);font-size:13px;margin:0 0 24px}
-.result-card{margin-bottom:28px;max-width:720px}
-.result-site{
-  display:flex;align-items:center;gap:10px;
-  font-size:13px;color:var(--muted);margin-bottom:7px;
+.hero-btn{
+  padding:12px 20px;
+  border:1px solid #ffffff70;
+  border-radius:11px;
+  background:#ffffff19;
+  color:white;
+  font-size:13px;
+  font-weight:650;
+  backdrop-filter:blur(10px);
+  transition:.25s;
 }
-.site-icon{
-  width:29px;height:29px;border-radius:50%;
-  background:var(--soft);display:grid;place-items:center;
-  color:var(--blue);font-size:14px;flex-shrink:0;
+.hero-btn.primary{background:white;color:#1e3e77;border-color:white}
+.hero-btn:hover{transform:translateY(-3px);background:white;color:#1d4ed8}
+.category-row{
+  display:flex;justify-content:center;
+  flex-wrap:wrap;gap:11px;
+  margin-top:45px;
+}
+.category{
+  display:flex;align-items:center;gap:9px;
+  padding:11px 16px;
+  border:1px solid #ffffff50;
+  border-radius:12px;
+  background:#ffffff16;
+  color:white;
+  font-size:13px;
+  backdrop-filter:blur(10px);
+  transition:.25s;
+}
+.category:hover{
+  background:white;color:#1d4ed8;
+  transform:translateY(-4px);
+}
+.category-icon{font-size:17px}
+
+/* QUICK FOOTER */
+.hero-bottom{
+  position:absolute;
+  bottom:22px;left:0;width:100%;
+  text-align:center;
+  color:#ffffffa8;
+  font-size:11px;
+  letter-spacing:.5px;
+  z-index:1;
+}
+
+/* RESULTS */
+.results{
+  display:none;
+  width:min(100% - 40px,1150px);
+  margin:55px auto 80px;
+  animation:enter .35s ease;
+}
+.results.show{display:block}
+.result-search{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  width:min(100%,740px);
+  margin-bottom:30px;
+}
+.result-search .search-box{
+  flex:1;
+  min-height:55px;
+  border:1px solid var(--line);
+  box-shadow:0 4px 15px #17243b09;
+}
+.result-search .search-submit{height:43px;width:45px}
+.result-layout{
+  display:grid;
+  grid-template-columns:minmax(0,760px) minmax(200px,1fr);
+  gap:45px;
+}
+.result-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:12px;
+  border-bottom:1px solid var(--line);
+  padding-bottom:12px;
+  margin-bottom:15px;
+}
+.tabs{display:flex;gap:5px;overflow-x:auto}
+.tab{
+  padding:10px 14px;
+  border:0;background:transparent;
+  color:var(--muted);
+  border-radius:9px;
+  font-size:13px;white-space:nowrap;
+  transition:.2s;
+}
+.tab:hover{background:#edf3ff;color:var(--blue)}
+.tab.active{background:#e9f0ff;color:var(--blue);font-weight:700}
+.meta{font-size:12px;color:#8792a5}
+.result-item{
+  padding:19px 0;
+  border-bottom:1px solid var(--line);
+  max-width:720px;
+}
+.result-url{
+  font-size:12px;
+  color:#78869b;
+  margin-bottom:8px;
+  overflow-wrap:anywhere;
 }
 .result-title{
-  display:inline-block;color:var(--blue);
-  font-size:20px;font-weight:500;line-height:1.35;
-  margin-bottom:5px;
+  font-size:21px;
+  line-height:1.4;
+  font-weight:600;
+  color:#245fca;
+  margin:0 0 7px;
 }
-.result-title:hover{text-decoration:underline}
-.result-description{
-  font-size:14px;line-height:1.65;color:var(--text);
+.result-title a:hover{text-decoration:underline}
+.result-desc{
+  font-size:14px;
+  line-height:1.75;
+  color:#637087;
   margin:0;
 }
-.result-date{color:var(--muted)}
-.result-actions{display:flex;gap:15px;margin-top:9px}
-.result-actions button{
-  border:0;background:transparent;padding:0;
-  color:var(--muted);font-size:12px;
+.result-label{
+  display:inline-block;
+  margin-top:10px;
+  padding:5px 9px;
+  background:#edf2fa;
+  color:#718099;
+  border-radius:6px;
+  font-size:11px;
 }
-.result-actions button:hover{color:var(--blue)}
 .side-panel{
-  border:1px solid var(--border);border-radius:14px;
-  padding:18px;height:max-content;background:var(--surface);
+  border:1px solid var(--line);
+  background:var(--surface);
+  border-radius:15px;
+  padding:20px;
+  height:max-content;
+  margin-top:15px;
 }
-.side-panel h3{font-size:16px;margin:0 0 15px}
-.side-link{
-  display:flex;align-items:center;justify-content:space-between;
-  padding:12px 0;border-bottom:1px solid var(--border);
-  color:var(--text);font-size:14px;cursor:pointer;
-}
-.side-link:last-child{border-bottom:0}
-.side-link:hover{color:var(--blue)}
-.loading{
-  display:flex;align-items:center;gap:10px;
-  color:var(--muted);padding:25px 0;
+.side-panel h3{font-size:15px;margin:0 0 13px}
+.side-panel p{font-size:13px;color:var(--muted);line-height:1.7;margin:0}
+.loading,.empty{
+  padding:55px 15px;
+  text-align:center;
+  color:var(--muted);
 }
 .spinner{
-  width:20px;height:20px;border:2px solid var(--border);
-  border-top-color:var(--blue);border-radius:50%;
-  animation:spin .7s linear infinite;
+  width:29px;height:29px;
+  border:3px solid #e4eaf5;
+  border-top-color:var(--blue);
+  border-radius:50%;
+  animation:spin .8s linear infinite;
+  margin:0 auto 13px;
 }
 @keyframes spin{to{transform:rotate(360deg)}}
-.empty-state{
-  padding:35px 10px;color:var(--muted);
-  line-height:1.7;text-align:left;
+.empty strong{display:block;color:var(--ink);font-size:19px;margin-bottom:9px}
+.pages{display:flex;justify-content:center;gap:8px;padding:25px}
+.page{
+  padding:10px 15px;
+  border:1px solid var(--line);
+  border-radius:9px;
+  background:white;color:#647087;
 }
-.pagination{display:flex;gap:8px;margin:30px 0}
-.page-btn{
-  border:1px solid var(--border);background:var(--surface);
-  color:var(--text);padding:9px 15px;border-radius:8px;
-}
-.page-btn.active,.page-btn:hover{background:var(--blue);color:white;border-color:var(--blue)}
-.footer{
-  border-top:1px solid var(--border);padding:22px 5%;
-  color:var(--muted);font-size:12px;text-align:center;
-}
+.page.active{background:var(--blue);color:white;border-color:var(--blue)}
+.page:disabled{opacity:.4;cursor:not-allowed}
 
-/* Drawer */
+/* FOOTER */
+.footer{
+  display:flex;align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;gap:15px;
+  padding:24px clamp(20px,5vw,75px);
+  background:white;
+  border-top:1px solid var(--line);
+  color:#8792a5;font-size:12px;
+}
+.footer-links{display:flex;gap:22px;flex-wrap:wrap}
+.footer a:hover{color:var(--blue)}
+
+/* DRAWER */
 .drawer-overlay{
-  position:fixed;inset:0;background:#0007;z-index:50;
-  opacity:0;visibility:hidden;transition:.25s;
+  position:fixed;inset:0;
+  background:#07152c80;
+  opacity:0;visibility:hidden;
+  transition:.3s;z-index:30;
 }
 .drawer-overlay.open{opacity:1;visibility:visible}
 .drawer{
-  position:absolute;right:0;top:0;height:100%;
-  width:min(330px,85%);background:var(--surface);
-  padding:22px;transform:translateX(100%);
-  transition:.25s;overflow:auto;
+  position:fixed;right:0;top:0;
+  height:100%;width:min(340px,88vw);
+  background:white;color:#17243b;
+  z-index:31;padding:25px;
+  transform:translateX(105%);
+  transition:.35s cubic-bezier(.2,.8,.2,1);
+  box-shadow:-10px 0 50px #0002;
+  overflow-y:auto;
 }
-.drawer-overlay.open .drawer{transform:translateX(0)}
-.drawer-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px}
-.drawer h3{font-size:17px}
+.drawer.open{transform:translateX(0)}
+.drawer-head{
+  display:flex;justify-content:space-between;
+  align-items:center;padding-bottom:20px;
+  border-bottom:1px solid var(--line);
+}
+.drawer-brand{font-size:20px;font-weight:800}
+.drawer-close{
+  border:1px solid var(--line);
+  background:white;border-radius:50%;
+  width:38px;height:38px;font-size:19px;
+}
+.drawer-section{margin-top:24px}
+.drawer-label{
+  font-size:11px;color:#98a2b3;
+  font-weight:700;letter-spacing:1px;
+  margin:0 0 10px;
+}
 .drawer-item{
-  width:100%;display:flex;gap:14px;align-items:center;
-  border:0;border-radius:10px;padding:14px 12px;
-  background:transparent;color:var(--text);text-align:left;
-  font-size:15px;
+  display:flex;align-items:center;gap:13px;
+  padding:13px 12px;border-radius:10px;
+  border:0;background:transparent;
+  width:100%;text-align:left;
+  color:#46536b;font-size:14px;
+  transition:.2s;
 }
-.drawer-item:hover{background:var(--soft);color:var(--blue)}
-.history-list{margin-top:12px}
-.history-entry{
-  padding:10px 0;border-bottom:1px solid var(--border);
-  font-size:13px;display:flex;justify-content:space-between;
-  gap:10px;cursor:pointer;
+.drawer-item:hover{background:#eef3ff;color:var(--blue)}
+.drawer-item span:first-child{width:22px;text-align:center;font-size:17px}
+.drawer-note{
+  margin-top:30px;padding:14px;
+  background:#f1f5fc;border-radius:12px;
+  font-size:12px;color:#78869b;line-height:1.6;
 }
-.history-entry:hover{color:var(--blue)}
+
+/* TOAST */
 .toast{
-  position:fixed;bottom:25px;left:50%;
-  transform:translate(-50%,20px);opacity:0;
-  background:#202124;color:white;padding:12px 20px;
-  border-radius:25px;font-size:13px;z-index:80;
-  transition:.25s;pointer-events:none;
+  position:fixed;bottom:24px;left:50%;
+  transform:translate(-50%,20px);
+  background:#17243b;color:white;
+  padding:12px 19px;border-radius:30px;
+  font-size:12px;opacity:0;
+  pointer-events:none;transition:.25s;
+  z-index:50;text-align:center;
+  max-width:90vw;
 }
 .toast.show{opacity:1;transform:translate(-50%,0)}
-.hidden{display:none!important}
 
-/* Mobile */
-@media(max-width:800px){
-  .menu-btn{display:grid}
-  .topbar{padding:0 17px}
-  .results-header{padding:15px 16px 0}
-  .results-search-row{gap:12px}
-  .results-search-row .brand{font-size:19px}
-  .results-search-row .brand-mark{width:31px;height:31px}
-  .results-search-row .search-wrap{height:44px;padding-left:13px}
-  .results-search-row .search-symbol{margin-right:7px}
-  .results-search-row .search-input{font-size:14px}
-  .results-search-row .search-submit{font-size:12px;padding:8px 12px}
-  .tabs{gap:23px;margin-top:16px}
-  .results-layout{display:block;padding:22px 18px}
-  .side-panel{display:none}
-  .result-title{font-size:18px}
-  .result-description{font-size:13px}
-  .results-info{margin-bottom:20px}
+/* DARK MODE */
+body.dark{
+  --bg:#101827;
+  --surface:#19263a;
+  --ink:#edf3ff;
+  --muted:#a6b3c9;
+  --line:#2d3a50;
+  --shadow:0 12px 40px #0005;
 }
-@media(max-width:480px){
-  .home{padding:30px 17px 65px}
-  .home-logo{letter-spacing:-2px}
-  .tagline{font-size:13px}
-  .search-wrap{height:54px;padding-left:15px}
-  .search-submit{padding:10px 14px;font-size:13px}
-  .home-shortcuts{gap:8px}
-  .shortcut{padding:9px 13px;font-size:13px}
-  .results-search-row .brand-text{display:none}
-  .results-search-row{gap:10px}
-  .results-search-row .search-wrap{flex:1}
-  .results-search-row .search-submit{display:none}
-  .tabs{gap:20px}
-  .result-card{margin-bottom:25px}
+body.dark .footer{background:#131e30}
+body.dark .result-title{color:#91b6ff}
+body.dark .result-desc{color:#b9c6da}
+body.dark .result-label{background:#27364c;color:#bdcce1}
+body.dark .side-panel{background:#19263a}
+body.dark .side-panel p{color:#b0bdd0}
+body.dark .tab.active{background:#25395c}
+body.dark .page{background:#19263a;color:#dce6f7;border-color:#34425a}
+body.dark .page.active{background:var(--blue);color:white}
+body.dark .drawer{background:#172438;color:#edf3ff}
+body.dark .drawer-item{color:#c4d0e3}
+body.dark .drawer-item:hover{background:#253954}
+body.dark .drawer-close{background:#19263a;color:white;border-color:#34425a}
+body.dark .drawer-note{background:#23344a;color:#b7c5d8}
+body.dark .result-search .search-box{background:#19263a;border-color:#34425a}
+body.dark .result-search input{color:white}
+body.dark .result-search input::placeholder{color:#8998af}
+
+/* RESPONSIVE */
+@media(min-width:1500px){
+  .hero{min-height:100svh}
+  .hero-content{width:900px}
+  .search-shell{width:800px}
+}
+@media(max-width:900px){
+  .result-layout{grid-template-columns:1fr}
+  .side-panel{display:none}
+}
+@media(max-width:600px){
+  .header{height:65px;padding:0 16px}
+  .brand{font-size:19px;gap:8px}
+  .brand img{width:32px;height:32px}
+  .header-link{display:none}
+  .menu-btn{display:block}
+  .icon-btn{width:39px;height:39px}
+  .hero{min-height:100svh;padding:105px 17px 85px}
+  .hero-brand img{width:48px;height:48px}
+  .hero-title{font-size:clamp(38px,11vw,55px);letter-spacing:-3px}
+  .hero-subtitle{font-size:13px;margin:16px 0 28px}
+  .search-box{min-height:59px;padding:7px 8px 7px 14px;gap:7px;border-radius:14px}
+  .search-box input{font-size:14px}
+  .search-symbol{font-size:21px}
+  .small-control{width:31px;height:36px;font-size:17px}
+  .search-submit{width:43px;height:43px;border-radius:11px}
+  .hero-actions{gap:8px}
+  .hero-btn{padding:11px 14px;font-size:11px}
+  .category-row{gap:8px;margin-top:34px}
+  .category{padding:9px 11px;font-size:11px;gap:6px}
+  .hero-bottom{bottom:16px;font-size:10px}
+  .results{width:calc(100% - 30px);margin:28px auto 50px}
+  .result-search{gap:8px;margin-bottom:22px}
+  .result-search .search-box{min-height:53px}
+  .result-search .search-submit{height:40px;width:41px}
+  .result-head{align-items:flex-start}
+  .tabs{width:100%;padding-bottom:4px}
+  .tab{padding:9px 11px;font-size:12px}
+  .result-title{font-size:18px}
+  .result-desc{font-size:13px}
+  .footer{padding:20px;flex-direction:column;align-items:flex-start}
+  .footer-links{gap:17px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation-duration:.01ms!important;
+    transition-duration:.01ms!important;
+    scroll-behavior:auto!important;
+  }
 }
 </style>
 </head>
 
 <body>
 
-<header class="topbar">
-  <a href="#" class="brand" onclick="goHome();return false">
-    <div class="brand-mark">W</div>
-    <span class="brand-text">WARELIGENT</span>
+<header class="header">
+  <a class="brand" href="./">
+    <img src="logo.png" alt="Wareligent">
+    <span>wareligent<span>.</span></span>
   </a>
-  <div class="header-actions">
-    <button class="icon-btn" id="themeBtn" title="Theme">☾</button>
-    <button class="icon-btn menu-btn" onclick="openDrawer()" title="Menu">☰</button>
+
+  <div class="header-right">
+    <a class="header-link" href="https://wareligent.vercel.app" target="_blank" rel="noopener">About Wareligent ↗</a>
+    <button class="icon-btn" id="historyBtn" title="Search history">◷</button>
+    <button class="icon-btn" id="themeBtn" title="Change theme">☾</button>
+    <button class="icon-btn menu-btn" id="menuBtn" title="Open menu">☰</button>
   </div>
 </header>
 
-<!-- Homepage -->
-<main class="home" id="homePage">
-  <div class="home-inner">
-    <h1 class="home-logo">WARE<span>LIGENT</span></h1>
-    <p class="tagline">Explore the world of information.</p>
+<section class="hero" id="home">
+  <div class="hero-content">
 
-    <form class="search-wrap" id="homeForm">
-      <span class="search-symbol">⌕</span>
-      <input class="search-input" id="homeInput"
-        placeholder="Search the web..." autocomplete="off">
-      <button type="button" class="search-action" onclick="voiceSearch()" title="Voice Search">🎙</button>
-      <button class="search-submit" type="submit">Search</button>
-    </form>
-
-    <div class="home-shortcuts">
-      <button class="shortcut" onclick="quickSearch('Technology')">Technology</button>
-      <button class="shortcut" onclick="quickSearch('Science')">Science</button>
-      <button class="shortcut" onclick="quickSearch('Bangladesh')">Bangladesh</button>
-      <button class="shortcut" onclick="quickSearch('Education')">Education</button>
+    <div class="hero-brand">
+      <img src="logo.png" alt="">
+      <div class="hero-title">wareligent<span>.</span></div>
     </div>
-    <p class="home-note">WARELIGENT Search · Discover more</p>
-  </div>
-</main>
 
-<!-- Search Results -->
-<section class="results-page" id="resultsPage">
-  <div class="results-header">
-    <div class="results-search-row">
-      <a href="#" class="brand" onclick="goHome();return false">
-        <div class="brand-mark">W</div>
-        <span class="brand-text">WARELIGENT</span>
-      </a>
+    <p class="hero-subtitle">Discover more. Explore everything.</p>
 
-      <form class="search-wrap" id="resultsForm">
+    <div class="search-shell">
+      <form class="search-box" id="searchForm" autocomplete="off">
         <span class="search-symbol">⌕</span>
-        <input class="search-input" id="resultsInput"
-          placeholder="Search..." autocomplete="off">
-        <button type="button" class="search-action" onclick="voiceSearch()" title="Voice Search">🎙</button>
-        <button class="search-submit" type="submit">Search</button>
+        <input id="searchInput" type="search"
+          placeholder="Search the web..." aria-label="Search the web">
+        <div class="search-control">
+          <button type="button" class="small-control clear" id="clearBtn">×</button>
+          <button type="button" class="small-control" id="voiceBtn" title="Voice search">🎙</button>
+          <button type="submit" class="search-submit" aria-label="Search">→</button>
+        </div>
       </form>
+      <div class="suggestions" id="suggestions"></div>
     </div>
 
-    <nav class="tabs" id="tabs">
-      <button class="tab active" data-type="web">⌕ All</button>
-      <button class="tab" data-type="images">▧ Images</button>
-      <button class="tab" data-type="videos">▷ Videos</button>
-      <button class="tab" data-type="news">▤ News</button>
-      <button class="tab" data-type="maps">⌖ Maps</button>
-      <button class="tab" data-type="shopping">◇ Shopping</button>
-    </nav>
+    <div class="hero-actions">
+      <button class="hero-btn primary" id="searchBtn">Search Wareligent</button>
+      <button class="hero-btn" id="luckyBtn">Surprise me ↗</button>
+    </div>
+
+    <div class="category-row">
+      <button class="category" data-query="Technology"><span class="category-icon">✦</span>Technology</button>
+      <button class="category" data-query="World news"><span class="category-icon">▤</span>News</button>
+      <button class="category" data-query="Science"><span class="category-icon">◎</span>Science</button>
+      <button class="category" data-query="Learn programming"><span class="category-icon">{ }</span>Programming</button>
+    </div>
   </div>
 
-  <div class="results-layout">
+  <div class="hero-bottom">A SMARTER WAY TO DISCOVER THE WEB · WARELIGENT</div>
+</section>
+
+<main>
+<section class="results" id="results">
+
+  <form class="result-search search-box" id="resultSearchForm">
+    <span class="search-symbol">⌕</span>
+    <input id="resultInput" type="search" placeholder="Search the web...">
+    <button class="search-submit" type="submit">→</button>
+  </form>
+
+  <div class="result-layout">
     <div>
-      <p class="results-info" id="resultsInfo">Search results</p>
-      <div id="resultsContainer"></div>
-      <div class="pagination" id="pagination"></div>
+      <div class="result-head">
+        <div class="tabs">
+          <button class="tab active" data-type="web">All</button>
+          <button class="tab" data-type="images">Images</button>
+          <button class="tab" data-type="news">News</button>
+          <button class="tab" data-type="videos">Videos</button>
+          <button class="tab" data-type="maps">Maps</button>
+          <button class="tab" data-type="shopping">Shopping</button>
+        </div>
+        <span class="meta" id="meta"></span>
+      </div>
+
+      <div class="loading" id="loading">
+        <div class="spinner"></div>Searching the web...
+      </div>
+      <div id="resultList"></div>
+      <div class="pages" id="pages"></div>
     </div>
 
     <aside class="side-panel">
-      <h3>Related Searches</h3>
-      <div id="relatedList">
-        <div class="side-link" onclick="quickSearch('Latest technology')">Latest technology <span>›</span></div>
-        <div class="side-link" onclick="quickSearch('World news')">World news <span>›</span></div>
-        <div class="side-link" onclick="quickSearch('Science facts')">Science facts <span>›</span></div>
-      </div>
+      <h3>About Wareligent</h3>
+      <p>Explore the web with Wareligent. Discover websites, information and resources from around the world.</p>
     </aside>
   </div>
 </section>
+</main>
 
 <footer class="footer">
-  © <span id="year"></span> WARELIGENT. All rights reserved.
+  <span>© <span id="year"></span> Wareligent. All rights reserved.</span>
+  <div class="footer-links">
+    <a href="https://wareligent.vercel.app" target="_blank" rel="noopener">About</a>
+    <a href="mailto:wareligent@gmail.com">Feedback</a>
+    <a href="mailto:wareligent@gmail.com">Contact</a>
+    <a href="#" id="privacyBtn">Privacy</a>
+  </div>
 </footer>
 
-<!-- Navigation Drawer -->
-<div class="drawer-overlay" id="drawerOverlay" onclick="closeDrawer(event)">
-  <aside class="drawer">
-    <div class="drawer-head">
-      <h3>WARELIGENT Menu</h3>
-      <button class="icon-btn" onclick="closeDrawer()">✕</button>
-    </div>
+<div class="drawer-overlay" id="overlay"></div>
+<aside class="drawer" id="drawer">
+  <div class="drawer-head">
+    <div class="drawer-brand">wareligent.</div>
+    <button class="drawer-close" id="closeDrawer">×</button>
+  </div>
 
-    <button class="drawer-item" onclick="goHome()">⌂ &nbsp; Home</button>
-    <button class="drawer-item" onclick="showHistory()">◷ &nbsp; Search History</button>
-    <button class="drawer-item" onclick="toggleTheme()">◐ &nbsp; Appearance</button>
-    <button class="drawer-item" onclick="clearHistory()">⌫ &nbsp; Clear History</button>
+  <div class="drawer-section">
+    <p class="drawer-label">EXPLORE</p>
+    <button class="drawer-item" data-drawer="home"><span>⌂</span>Home</button>
+    <button class="drawer-item" data-drawer="history"><span>◷</span>Search history</button>
+    <button class="drawer-item" data-drawer="images"><span>▧</span>Images</button>
+    <button class="drawer-item" data-drawer="news"><span>▤</span>News</button>
+  </div>
 
-    <div class="history-list" id="historyList"></div>
-  </aside>
-</div>
+  <div class="drawer-section">
+    <p class="drawer-label">SETTINGS</p>
+    <button class="drawer-item" id="drawerTheme"><span>☾</span>Change appearance</button>
+    <button class="drawer-item" id="clearHistory"><span>⌫</span>Clear search history</button>
+  </div>
+
+  <div class="drawer-section">
+    <p class="drawer-label">INFORMATION</p>
+    <a class="drawer-item" href="https://wareligent.vercel.app"><span>ⓘ</span>About Wareligent</a>
+    <a class="drawer-item" href="mailto:wareligent@gmail.com"><span>✉</span>Feedback</a>
+  </div>
+
+  <div class="drawer-note">
+    Wareligent Search<br>
+    Discover more. Explore everything.
+  </div>
+</aside>
 
 <div class="toast" id="toast"></div>
 
 <script>
-/* ==========================================
-   WARELIGENT SEARCH CONFIGURATION
-   ========================================== */
-
+/* ================================
+   WARELIGENT SEARCH CONFIG
+================================ */
 const CONFIG = {
-  // "auto" = use your API if configured, otherwise Wikipedia live search
-  // "api"  = use only your own backend API
-  // "wikipedia" = use Wikipedia live search
-  mode: "auto",
-
-  // Replace this with your real backend endpoint.
-  // Example: https://your-api.vercel.app/search
-  apiEndpoint: "",
-
-  resultsPerPage: 8,
-  historyLimit: 12
+  mode:"demo",
+  apiEndpoint:"https://YOUR-BACKEND.example.com/search",
+  resultsPerPage:8,
+  historyLimit:8
 };
 
-let currentQuery = "";
-let currentType = "web";
-let currentPage = 1;
-let currentResults = [];
-let searchHistory = JSON.parse(localStorage.getItem("wareligent_history") || "[]");
+const $ = id => document.getElementById(id);
+const input = $("searchInput");
+let currentQuery="";
+let currentType="web";
+let currentPage=1;
+let requestNumber=0;
 
-/* ==========================================
-   ELEMENTS
-   ========================================== */
-
-const homePage = document.getElementById("homePage");
-const resultsPage = document.getElementById("resultsPage");
-const homeInput = document.getElementById("homeInput");
-const resultsInput = document.getElementById("resultsInput");
-const resultsContainer = document.getElementById("resultsContainer");
-const resultsInfo = document.getElementById("resultsInfo");
-const pagination = document.getElementById("pagination");
-
-/* ==========================================
-   INIT
-   ========================================== */
-
-document.getElementById("year").textContent = new Date().getFullYear();
-
-document.getElementById("themeBtn").addEventListener("click", toggleTheme);
-
-document.getElementById("homeForm").addEventListener("submit", function(e){
-  e.preventDefault();
-  search(homeInput.value);
-});
-
-document.getElementById("resultsForm").addEventListener("submit", function(e){
-  e.preventDefault();
-  search(resultsInput.value);
-});
-
-document.querySelectorAll(".tab").forEach(tab => {
-  tab.addEventListener("click", () => {
-    document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
-    tab.classList.add("active");
-    currentType = tab.dataset.type;
-    currentPage = 1;
-    loadResults();
-  });
-});
-
-/* ==========================================
-   SEARCH
-   ========================================== */
-
-function search(query){
-  query = query.trim();
-  if(!query){
-    showToast("Please enter something to search.");
-    return;
-  }
-
-  currentQuery = query;
-  currentPage = 1;
-
-  homePage.style.display = "none";
-  resultsPage.classList.add("active");
-  resultsInput.value = query;
-
-  saveHistory(query);
-  loadResults();
-
-  window.scrollTo({top:0,behavior:"smooth"});
+function notify(message){
+  const toast=$("toast");
+  toast.textContent=message;
+  toast.classList.add("show");
+  clearTimeout(notify.timer);
+  notify.timer=setTimeout(()=>toast.classList.remove("show"),2400);
 }
 
-function quickSearch(query){
-  closeDrawer();
-  search(query);
+function escapeHTML(value){
+  return String(value??"").replace(/[&<>"']/g,c=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  })[c]);
 }
 
-function goHome(){
-  resultsPage.classList.remove("active");
-  homePage.style.display = "flex";
-  homeInput.value = "";
-  closeDrawer();
-  window.scrollTo({top:0,behavior:"smooth"});
-}
-
-/* ==========================================
-   LOAD RESULTS
-   ========================================== */
-
-async function loadResults(){
-  resultsContainer.innerHTML =
-    '<div class="loading"><span class="spinner"></span> Searching...</div>';
-
-  pagination.innerHTML = "";
-  resultsInfo.textContent = 'Searching for "' + currentQuery + '"...';
-
+function safeURL(value){
   try{
-    let data;
-
-    if(CONFIG.mode === "api"){
-      data = await searchOwnAPI();
-    }else if(CONFIG.mode === "wikipedia"){
-      data = await searchWikipedia();
-    }else if(CONFIG.mode === "auto" && CONFIG.apiEndpoint.trim()){
-      try{
-        data = await searchOwnAPI();
-      }catch(error){
-        console.warn("API unavailable. Using Wikipedia fallback.",error);
-        data = await searchWikipedia();
-      }
-    }else{
-      data = await searchWikipedia();
-    }
-
-    currentResults = normalizeResults(data);
-    renderResults();
-
-  }catch(error){
-    console.error(error);
-    resultsContainer.innerHTML =
-      '<div class="empty-state"><b>Search unavailable</b><br><br>' +
-      'এই মুহূর্তে সার্চ করা যাচ্ছে না। ইন্টারনেট সংযোগ পরীক্ষা করো অথবা Backend API সেট করো।</div>';
-    resultsInfo.textContent = "Search error";
-  }
+    const u=new URL(value);
+    return ["http:","https:"].includes(u.protocol)?u.href:"#";
+  }catch{return "#";}
 }
 
-/* ==========================================
-   YOUR OWN SEARCH API
-   Expected JSON:
-   {
-     "results": [
-       {
-         "title":"Example",
-         "url":"https://example.com",
-         "description":"Description",
-         "favicon":"https://example.com/favicon.ico"
-       }
-     ]
-   }
-   ========================================== */
+function getHistory(){
+  try{return JSON.parse(localStorage.getItem("wareligent_history")||"[]")}
+  catch{return []}
+}
 
-async function searchOwnAPI(){
-  if(!CONFIG.apiEndpoint.trim()){
-    throw new Error("API endpoint not configured");
+function saveHistory(query){
+  const list=getHistory().filter(x=>x.toLowerCase()!==query.toLowerCase());
+  list.unshift(query);
+  localStorage.setItem("wareligent_history",JSON.stringify(list.slice(0,CONFIG.historyLimit)));
+}
+
+function demoResults(query){
+  const q=encodeURIComponent(query);
+  return [
+    {
+      title:`${query} — Overview`,
+      url:`https://en.wikipedia.org/wiki/${q}`,
+      description:`Explore background information, useful facts and related topics about ${query}.`,
+      label:"Reference"
+    },
+    {
+      title:`Search the web for ${query}`,
+      url:`https://www.google.com/search?q=${q}`,
+      description:`Discover websites, guides and resources related to ${query}.`,
+      label:"Web"
+    },
+    {
+      title:`${query} — Latest information`,
+      url:`https://www.bing.com/search?q=${q}`,
+      description:`Explore more information and current resources about ${query}.`,
+      label:"Explore"
+    },
+    {
+      title:`Learn about ${query}`,
+      url:`https://duckduckgo.com/?q=${q}`,
+      description:`Find helpful learning resources and related websites.`,
+      label:"Learning"
+    }
+  ];
+}
+
+async function getResults(query,type,page){
+  if(CONFIG.mode==="demo")return demoResults(query);
+
+  if(CONFIG.apiEndpoint.includes("YOUR-BACKEND")){
+    throw new Error("Add your backend API URL in CONFIG first.");
   }
 
-  const response = await fetch(CONFIG.apiEndpoint,{
+  const response=await fetch(CONFIG.apiEndpoint,{
     method:"POST",
     headers:{"Content-Type":"application/json"},
     body:JSON.stringify({
-      query:currentQuery,
-      type:currentType,
-      page:currentPage,
-      limit:CONFIG.resultsPerPage
+      query,type,page,limit:CONFIG.resultsPerPage
     })
   });
 
-  if(!response.ok){
-    throw new Error("API request failed: " + response.status);
-  }
+  if(!response.ok)throw new Error(`API error (${response.status})`);
 
-  return await response.json();
+  const data=await response.json();
+  return Array.isArray(data)?data:(data.results||[]);
 }
 
-/* ==========================================
-   LIVE WIKIPEDIA SEARCH FALLBACK
-   Note: This searches Wikipedia, not the entire web.
-   ========================================== */
+function renderResults(items){
+  const list=$("resultList");
 
-async function searchWikipedia(){
-  if(currentType !== "web"){
-    return {results:[]};
-  }
-
-  const url =
-    "https://en.wikipedia.org/w/api.php?action=query&list=search" +
-    "&srsearch=" + encodeURIComponent(currentQuery) +
-    "&srlimit=" + CONFIG.resultsPerPage +
-    "&format=json&origin=*";
-
-  const response = await fetch(url);
-
-  if(!response.ok){
-    throw new Error("Wikipedia search failed");
-  }
-
-  const data = await response.json();
-
-  const results = (data.query?.search || []).map(item => ({
-    title:item.title,
-    url:"https://en.wikipedia.org/wiki/" + encodeURIComponent(item.title.replace(/ /g,"_")),
-    description:item.snippet.replace(/<[^>]*>/g,""),
-    favicon:"https://www.wikipedia.org/static/favicon/wikipedia.ico",
-    source:"Wikipedia"
-  }));
-
-  return {results};
-}
-
-/* ==========================================
-   NORMALIZE API DATA
-   ========================================== */
-
-function normalizeResults(data){
-  let list = [];
-
-  if(Array.isArray(data)){
-    list = data;
-  }else if(Array.isArray(data.results)){
-    list = data.results;
-  }else if(Array.isArray(data.items)){
-    list = data.items;
-  }
-
-  return list.map(item => ({
-    title:item.title || item.name || "Untitled result",
-    url:item.url || item.link || "#",
-    description:item.description || item.snippet || item.summary || "",
-    favicon:item.favicon || item.icon || "",
-    source:item.source || getDomain(item.url || item.link || "")
-  }));
-}
-
-function getDomain(url){
-  try{return new URL(url).hostname.replace(/^www\./,"")}
-  catch(e){return "Website"}
-}
-
-/* ==========================================
-   RENDER RESULTS
-   ========================================== */
-
-function renderResults(){
-  resultsContainer.innerHTML = "";
-  pagination.innerHTML = "";
-
-  const total = currentResults.length;
-
-  resultsInfo.textContent =
-    total + " results for \"" + currentQuery + "\"";
-
-  if(total === 0){
-    resultsContainer.innerHTML =
-      '<div class="empty-state">' +
-      '<b>No results found.</b><br><br>' +
-      'অন্য কোনো শব্দ দিয়ে আবার চেষ্টা করো।' +
-      '</div>';
+  if(!items.length){
+    list.innerHTML='<div class="empty"><strong>No results found</strong>Try another search phrase.</div>';
     return;
   }
 
-  currentResults.forEach(item => {
-    const card = document.createElement("article");
-    card.className = "result-card";
+  list.innerHTML=items.map(item=>{
+    const url=safeURL(item.url||item.link||"#");
+    let host="Website";
+    try{host=new URL(url).hostname}catch{}
 
-    const safeUrl = safeLink(item.url);
-    const domain = getDomain(item.url);
-
-    card.innerHTML = `
-      <div class="result-site">
-        <div class="site-icon">
-          ${item.favicon ? `<img src="${escapeHTML(item.favicon)}" width="20" height="20" style="border-radius:50%" onerror="this.style.display='none'">` : "🌐"}
-        </div>
-        <div>
-          <div>${escapeHTML(item.source || domain)}</div>
-          <div>${escapeHTML(domain)}</div>
-        </div>
-      </div>
-
-      <a class="result-title" href="${safeUrl}" target="_blank" rel="noopener noreferrer">
-        ${escapeHTML(item.title)}
-      </a>
-
-      <p class="result-description">
-        ${escapeHTML(item.description || "No description available.")}
-      </p>
-
-      <div class="result-actions">
-        <button type="button" onclick="copyLink('${escapeJS(item.url)}')">Copy link</button>
-        <button type="button" onclick="shareLink('${escapeJS(item.url)}')">Share</button>
-      </div>
+    return `
+      <article class="result-item">
+        <div class="result-url">◉ &nbsp;${escapeHTML(item.displayUrl||host)}</div>
+        <h2 class="result-title">
+          <a href="${url}" target="_blank" rel="noopener noreferrer">
+            ${escapeHTML(item.title||"Untitled result")}
+          </a>
+        </h2>
+        <p class="result-desc">
+          ${escapeHTML(item.description||item.snippet||"No description available.")}
+        </p>
+        ${item.label?`<span class="result-label">${escapeHTML(item.label)}</span>`:""}
+      </article>
     `;
+  }).join("");
 
-    resultsContainer.appendChild(card);
-  });
+  $("pages").innerHTML=CONFIG.mode==="demo"
+    ?'<button class="page active">1</button>'
+    :`<button class="page" id="prevPage" ${currentPage<=1?"disabled":""}>←</button>
+      <button class="page active">${currentPage}</button>
+      <button class="page" id="nextPage">→</button>`;
 
-  if(CONFIG.mode !== "wikipedia"){
-    const more = document.createElement("p");
-    more.className = "results-info";
-    more.textContent = "Results are provided by your configured search service.";
-    resultsContainer.appendChild(more);
-  }
-
-  renderRelatedSearches();
+  if($("prevPage"))$("prevPage").onclick=()=>search(currentQuery,currentType,currentPage-1);
+  if($("nextPage"))$("nextPage").onclick=()=>search(currentQuery,currentType,currentPage+1);
 }
 
-/* ==========================================
-   RELATED SEARCHES
-   ========================================== */
+async function search(query,type="web",page=1){
+  query=query.trim();
 
-function renderRelatedSearches(){
-  const related = [
-    currentQuery + " information",
-    currentQuery + " latest news",
-    currentQuery + " images",
-    currentQuery + " facts"
-  ];
-
-  document.getElementById("relatedList").innerHTML = "";
-
-  related.forEach(text => {
-    const div = document.createElement("div");
-    div.className = "side-link";
-    div.innerHTML = `<span>${escapeHTML(text)}</span><span>›</span>`;
-    div.addEventListener("click",() => search(text));
-    document.getElementById("relatedList").appendChild(div);
-  });
-}
-
-/* ==========================================
-   PAGINATION
-   ========================================== */
-
-function renderPagination(totalPages){
-  pagination.innerHTML = "";
-  for(let i=1;i<=totalPages;i++){
-    const btn = document.createElement("button");
-    btn.className = "page-btn" + (i===currentPage ? " active":"");
-    btn.textContent = i;
-    btn.addEventListener("click",()=>{
-      currentPage=i;
-      loadResults();
-      window.scrollTo({top:0,behavior:"smooth"});
-    });
-    pagination.appendChild(btn);
-  }
-}
-
-/* ==========================================
-   HISTORY
-   ========================================== */
-
-function saveHistory(query){
-  searchHistory = searchHistory.filter(x => x !== query);
-  searchHistory.unshift(query);
-  searchHistory = searchHistory.slice(0,CONFIG.historyLimit);
-  localStorage.setItem("wareligent_history",JSON.stringify(searchHistory));
-  renderHistory();
-}
-
-function renderHistory(){
-  const list = document.getElementById("historyList");
-  list.innerHTML = "<h3>Recent searches</h3>";
-
-  if(searchHistory.length === 0){
-    list.innerHTML += '<p style="color:var(--muted);font-size:13px">No search history yet.</p>';
+  if(!query){
+    input.focus();
+    notify("Type something to search");
     return;
   }
 
-  searchHistory.forEach(query=>{
-    const item=document.createElement("div");
-    item.className="history-entry";
-    item.innerHTML=`<span>◷ &nbsp; ${escapeHTML(query)}</span><span>›</span>`;
-    item.addEventListener("click",()=>quickSearch(query));
-    list.appendChild(item);
+  const thisRequest=++requestNumber;
+
+  currentQuery=query;
+  currentType=type;
+  currentPage=page;
+
+  input.value=query;
+  $("resultInput").value=query;
+
+  $("clearBtn").style.display="block";
+  $("suggestions").classList.remove("open");
+
+  saveHistory(query);
+  $("results").classList.add("show");
+  $("loading").style.display="block";
+  $("resultList").innerHTML="";
+  $("pages").innerHTML="";
+  $("meta").textContent="";
+
+  document.querySelectorAll(".tab").forEach(tab=>{
+    tab.classList.toggle("active",tab.dataset.type===type);
   });
-}
 
-function showHistory(){
-  renderHistory();
-  openDrawer();
-}
+  $("results").scrollIntoView({behavior:"smooth",block:"start"});
 
-function clearHistory(){
-  searchHistory=[];
-  localStorage.removeItem("wareligent_history");
-  renderHistory();
-  showToast("Search history cleared");
-}
+  try{
+    const items=await getResults(query,type,page);
+    if(thisRequest!==requestNumber)return;
 
-/* ==========================================
-   DRAWER
-   ========================================== */
+    renderResults(items);
+    $("meta").textContent=CONFIG.mode==="demo"
+      ?"Demo preview · Not live search results"
+      :`${items.length} results`;
 
-function openDrawer(){
-  document.getElementById("drawerOverlay").classList.add("open");
-  renderHistory();
-}
-
-function closeDrawer(event){
-  if(!event || event.target.id==="drawerOverlay" ||
-     event.target.closest(".drawer-head button")){
-    document.getElementById("drawerOverlay").classList.remove("open");
+  }catch(error){
+    if(thisRequest!==requestNumber)return;
+    $("resultList").innerHTML=
+      `<div class="empty"><strong>Search unavailable</strong>${escapeHTML(error.message)}</div>`;
+  }finally{
+    if(thisRequest===requestNumber)$("loading").style.display="none";
   }
 }
 
-/* ==========================================
-   THEME
-   ========================================== */
+/* SUGGESTIONS */
+function showSuggestions(){
+  const query=input.value.trim().toLowerCase();
+  let values=getHistory();
+
+  if(query){
+    values=[
+      input.value.trim(),
+      ...values.filter(x=>x.toLowerCase().includes(query))
+    ];
+  }
+
+  values=[...new Set(values)].slice(0,6);
+  const box=$("suggestions");
+
+  if(!values.length){
+    box.classList.remove("open");
+    return;
+  }
+
+  box.innerHTML=values.map(value=>`
+    <div class="suggestion" data-query="${escapeHTML(value)}">
+      ◷ <span>${escapeHTML(value)}</span>
+    </div>
+  `).join("");
+
+  box.classList.add("open");
+}
+
+/* SEARCH EVENTS */
+$("searchForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  search(input.value);
+});
+
+$("resultSearchForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  search($("resultInput").value,currentType,1);
+});
+
+$("searchBtn").onclick=()=>search(input.value);
+
+$("luckyBtn").onclick=()=>{
+  if(input.value.trim())search(input.value);
+  else notify("Enter a search first");
+};
+
+input.addEventListener("input",()=>{
+  $("clearBtn").style.display=input.value?"block":"none";
+  showSuggestions();
+});
+
+input.addEventListener("focus",showSuggestions);
+
+$("clearBtn").onclick=()=>{
+  input.value="";
+  $("clearBtn").style.display="none";
+  $("suggestions").classList.remove("open");
+  input.focus();
+};
+
+$("suggestions").onclick=e=>{
+  const row=e.target.closest(".suggestion");
+  if(row)search(row.dataset.query);
+};
+
+document.addEventListener("click",e=>{
+  if(!e.target.closest(".search-shell")){
+    $("suggestions").classList.remove("open");
+  }
+});
+
+document.querySelectorAll(".category").forEach(button=>{
+  button.onclick=()=>search(button.dataset.query);
+});
+
+document.querySelectorAll(".tab").forEach(button=>{
+  button.onclick=()=>{
+    if(currentQuery)search(currentQuery,button.dataset.type);
+    else notify("Search something first");
+  };
+});
+
+/* HISTORY */
+$("historyBtn").onclick=()=>{
+  const history=getHistory();
+
+  if(!history.length){
+    notify("No recent searches yet");
+    return;
+  }
+
+  input.value=history[0];
+  input.focus();
+  showSuggestions();
+};
+
+/* THEME */
+function applyTheme(dark){
+  document.body.classList.toggle("dark",dark);
+  $("themeBtn").textContent=dark?"☀":"☾";
+  localStorage.setItem("wareligent_theme",dark?"dark":"light");
+}
 
 function toggleTheme(){
-  document.body.classList.toggle("dark");
-  const dark=document.body.classList.contains("dark");
-  localStorage.setItem("wareligent_theme",dark?"dark":"light");
-  document.getElementById("themeBtn").textContent=dark?"☀":"☾";
+  applyTheme(!document.body.classList.contains("dark"));
 }
 
-if(localStorage.getItem("wareligent_theme")==="dark"){
-  document.body.classList.add("dark");
-  document.getElementById("themeBtn").textContent="☀";
+$("themeBtn").onclick=toggleTheme;
+$("drawerTheme").onclick=toggleTheme;
+
+applyTheme(localStorage.getItem("wareligent_theme")==="dark");
+
+/* DRAWER */
+function openDrawer(){
+  $("drawer").classList.add("open");
+  $("overlay").classList.add("open");
 }
 
-/* ==========================================
-   VOICE SEARCH
-   ========================================== */
+function closeDrawer(){
+  $("drawer").classList.remove("open");
+  $("overlay").classList.remove("open");
+}
 
-function voiceSearch(){
-  const SpeechRecognition =
-    window.SpeechRecognition || window.webkitSpeechRecognition;
+$("menuBtn").onclick=openDrawer;
+$("closeDrawer").onclick=closeDrawer;
+$("overlay").onclick=closeDrawer;
+
+document.querySelectorAll("[data-drawer]").forEach(button=>{
+  button.onclick=()=>{
+    const action=button.dataset.drawer;
+    closeDrawer();
+
+    if(action==="home"){
+      window.scrollTo({top:0,behavior:"smooth"});
+    }else if(action==="history"){
+      const history=getHistory();
+      if(history.length)search(history[0]);
+      else notify("No search history");
+    }else{
+      const type=action==="images"?"images":"news";
+      if(currentQuery)search(currentQuery,type);
+      else notify("Search something first");
+    }
+  };
+});
+
+$("clearHistory").onclick=()=>{
+  localStorage.removeItem("wareligent_history");
+  closeDrawer();
+  notify("Search history cleared");
+};
+
+$("privacyBtn").onclick=e=>{
+  e.preventDefault();
+  notify("Privacy information coming soon");
+};
+
+/* VOICE SEARCH */
+$("voiceBtn").onclick=()=>{
+  const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
 
   if(!SpeechRecognition){
-    showToast("Voice search is not supported in this browser.");
+    notify("Voice search is not supported in this browser");
     return;
   }
 
   const recognition=new SpeechRecognition();
-  recognition.lang="bn-BD";
-  recognition.interimResults=false;
-
-  showToast("Listening...");
-
-  recognition.onresult=function(event){
-    const text=event.results[0][0].transcript;
-    if(resultsPage.classList.contains("active")){
-      resultsInput.value=text;
-    }else{
-      homeInput.value=text;
-    }
-    search(text);
+  recognition.lang="en-US";
+  recognition.onresult=e=>{
+    input.value=e.results[0][0].transcript;
+    search(input.value);
   };
-
-  recognition.onerror=function(){
-    showToast("Could not recognize your voice.");
-  };
-
+  recognition.onerror=()=>notify("Voice recognition unavailable");
   recognition.start();
-}
+};
 
-/* ==========================================
-   COPY / SHARE
-   ========================================== */
-
-async function copyLink(url){
-  try{
-    await navigator.clipboard.writeText(url);
-    showToast("Link copied");
-  }catch(e){
-    showToast("Could not copy link");
-  }
-}
-
-async function shareLink(url){
-  if(navigator.share){
-    try{await navigator.share({url});}catch(e){}
-  }else{
-    copyLink(url);
-  }
-}
-
-/* ==========================================
-   UTILITIES
-   ========================================== */
-
-function safeLink(url){
-  try{
-    const parsed=new URL(url);
-    if(parsed.protocol==="https:" || parsed.protocol==="http:"){
-      return parsed.href;
-    }
-  }catch(e){}
-  return "#";
-}
-
-function escapeHTML(value){
-  return String(value).replace(/[&<>"']/g,char=>({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#39;"
-  })[char]);
-}
-
-function escapeJS(value){
-  return String(value).replace(/\\/g,"\\\\").replace(/'/g,"\\'");
-}
-
-let toastTimer;
-function showToast(message){
-  const toast=document.getElementById("toast");
-  toast.textContent=message;
-  toast.classList.add("show");
-  clearTimeout(toastTimer);
-  toastTimer=setTimeout(()=>toast.classList.remove("show"),2400);
-}
-
-renderHistory();
+/* YEAR */
+$("year").textContent=new Date().getFullYear();
 </script>
 </body>
 </html>
