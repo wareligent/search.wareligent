@@ -16,8 +16,9 @@
 --shadow:0 16px 40px rgba(15,35,70,.10)
 }
 *{box-sizing:border-box}
+html,body{max-width:100%;overflow-x:hidden}
 html{scroll-behavior:smooth}
-body{margin:0;font-family:Inter,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;transition:background .25s,color .25s}
+body{margin:0;width:100%;font-family:Inter,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;transition:background .25s,color .25s}
 button,input{font:inherit}
 button{cursor:pointer;-webkit-tap-highlight-color:transparent;color:inherit}
 a{text-decoration:none;color:inherit}
@@ -30,7 +31,7 @@ body.dark{
 }
 
 /* HEADER (Glassmorphic Top Bar) */
-.header{position:absolute;top:0;left:0;width:100%;height:76px;padding:0 clamp(18px,5vw,75px);display:flex;align-items:center;justify-content:space-between;z-index:10;color:#fff;background:linear-gradient(180deg,rgba(10,24,44,.42),rgba(10,24,44,0));backdrop-filter:blur(6px)}
+.header{position:absolute;top:0;left:0;width:100%;height:76px;padding:0 clamp(16px,5vw,75px);display:flex;align-items:center;justify-content:space-between;z-index:10;color:#fff;background:linear-gradient(180deg,rgba(10,24,44,.42),rgba(10,24,44,0));backdrop-filter:blur(6px)}
 .brand{display:flex;align-items:center;gap:11px;font-size:21px;font-weight:850;letter-spacing:-.8px}
 .brand-logo-wrap{width:38px;height:38px;border-radius:11px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.32);display:grid;place-items:center;backdrop-filter:blur(12px);box-shadow:0 4px 16px rgba(0,0,0,.18)}
 .brand-logo-wrap img{width:26px;height:26px;object-fit:contain}
@@ -42,7 +43,7 @@ body.dark{
 .icon-btn:hover{background:rgba(255,255,255,.28);transform:translateY(-2px)}
 
 /* HERO (2027 Aurora + Frost Mountain) */
-.hero{min-height:100svh;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:110px 20px 100px;color:#fff;
+.hero{width:100%;max-width:100%;min-height:100svh;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:110px 18px 100px;color:#fff;
 background:
 radial-gradient(60% 45% at 62% 18%, var(--aurora1), transparent 70%),
 radial-gradient(50% 40% at 32% 12%, var(--aurora2), transparent 68%),
@@ -63,7 +64,7 @@ url("https://images.unsplash.com/photo-1418985991508-e47386d96a71?auto=format&fi
 
 /* GLASSMORPHIC SEARCH BAR */
 .search-shell{width:min(740px,100%);margin:auto;position:relative}
-.search-box{min-height:66px;padding:8px 9px 8px 22px;display:flex;align-items:center;gap:12px;border-radius:18px;
+.search-box{width:100%;min-height:66px;padding:8px 10px 8px 20px;display:flex;align-items:center;gap:10px;border-radius:18px;
 background:rgba(255,255,255,.18);
 border:1px solid rgba(255,255,255,.42);
 backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
@@ -71,17 +72,17 @@ color:#fff;position:relative;
 box-shadow:0 16px 42px rgba(6,18,38,.28),inset 0 1px 0 rgba(255,255,255,.35);
 isolation:isolate;transition:.3s}
 .search-box:focus-within{background:rgba(255,255,255,.24);border-color:rgba(155,205,255,.85);transform:translateY(-2px);box-shadow:0 20px 50px rgba(6,18,38,.38),0 0 0 4px rgba(85,155,255,.26)}
-.search-symbol{font-size:26px;color:rgba(255,255,255,.86);flex-shrink:0}
-.search-box input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:#fff;font-size:16px;font-weight:450}
+.search-symbol{font-size:24px;color:rgba(255,255,255,.86);flex-shrink:0}
+.search-box input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:#fff;font-size:16px;font-weight:450;padding:4px 0}
 .search-box input::placeholder{color:rgba(240,246,255,.78)}
-.search-control{display:flex;align-items:center;gap:6px}
-.small-control{width:40px;height:40px;border:0;border-radius:50%;background:transparent;color:rgba(255,255,255,.88);display:grid;place-items:center;transition:.2s}
+.search-control{display:flex;align-items:center;gap:4px;flex-shrink:0}
+.small-control{width:38px;height:38px;border:0;border-radius:50%;background:transparent;color:rgba(255,255,255,.88);display:grid;place-items:center;transition:.2s}
 .small-control:hover{background:rgba(255,255,255,.2);color:#fff;transform:scale(1.06)}
 .clear{display:none;font-size:20px}
-.voice-btn svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.voice-btn svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .voice-btn.recording{color:#ffdfe5;background:rgba(227,52,85,.75);animation:micPulse 1s infinite}
 @keyframes micPulse{50%{box-shadow:0 0 0 8px rgba(255,107,123,.32)}}
-.search-submit{width:52px;height:48px;flex-shrink:0;display:grid;place-items:center;border:1px solid rgba(130,185,255,.65);border-radius:14px;background:linear-gradient(135deg,#2a7dff,#0a58ff);color:#fff;box-shadow:0 6px 20px rgba(29,107,255,.52);transition:.25s}
+.search-submit{width:50px;height:48px;flex-shrink:0;display:grid;place-items:center;border:1px solid rgba(130,185,255,.65);border-radius:14px;background:linear-gradient(135deg,#2a7dff,#0a58ff);color:#fff;box-shadow:0 6px 20px rgba(29,107,255,.52);transition:.25s}
 .search-submit svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:.25s}
 .search-submit:hover{background:linear-gradient(135deg,#4791ff,#1162ff);box-shadow:0 10px 26px rgba(29,107,255,.65);transform:translateY(-1px)}
 .search-submit:hover svg{transform:translateX(2px)}
@@ -106,17 +107,17 @@ body.dark .suggestions{background:rgba(20,34,56,.95);color:var(--ink);border-col
 .category-icon{font-size:16px}
 
 .info-chip{position:absolute;right:24px;bottom:64px;z-index:2;padding:10px 16px;background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.36);border-radius:12px;font-size:12.5px;font-weight:500;backdrop-filter:blur(16px)}
-.hero-bottom{position:absolute;bottom:22px;left:0;width:100%;text-align:center;color:rgba(255,255,255,.82);font-size:11px;letter-spacing:1px;z-index:2}
+.hero-bottom{position:absolute;bottom:22px;left:0;width:100%;text-align:center;color:rgba(255,255,255,.82);font-size:11px;letter-spacing:1px;z-index:2;padding:0 12px}
 
-/* 2027 FEATURED BANNER SECTION (Image 2: 1000025190.jpg) */
-.edition-wrap{width:min(1150px,calc(100% - 40px));margin:36px auto 0}
-.edition-banner{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);background:#0c1726;display:block}
-.edition-banner img{width:100%;max-height:360px;object-fit:cover;display:block;transition:transform .5s ease}
+/* 2027 FEATURED BANNER SECTION */
+.edition-wrap{width:min(1150px,calc(100% - 36px));margin:36px auto 0}
+.edition-banner{position:relative;border-radius:20px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);background:#0c1726;display:block}
+.edition-banner img{width:100%;aspect-ratio:16/9;max-height:380px;object-fit:cover;object-position:center;display:block;transition:transform .5s ease}
 .edition-banner:hover img{transform:scale(1.02)}
-.edition-badge{position:absolute;left:18px;bottom:18px;padding:7px 14px;border-radius:999px;background:rgba(12,23,38,.58);border:1px solid rgba(255,255,255,.32);backdrop-filter:blur(12px);color:#fff;font-size:11.5px;font-weight:600;letter-spacing:.6px}
+.edition-badge{position:absolute;left:16px;bottom:16px;padding:7px 14px;border-radius:999px;background:rgba(12,23,38,.58);border:1px solid rgba(255,255,255,.32);backdrop-filter:blur(12px);color:#fff;font-size:11px;font-weight:600;letter-spacing:.6px}
 
 /* RESULTS */
-.results{display:none;width:min(1150px,calc(100% - 40px));margin:42px auto 75px;animation:appear .35s ease}
+.results{display:none;width:min(1150px,calc(100% - 36px));margin:42px auto 75px;animation:appear .35s ease}
 .results.show{display:block}
 .result-layout{display:grid;grid-template-columns:minmax(0,760px) minmax(240px,1fr);gap:40px}
 .result-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:14px}
@@ -206,22 +207,24 @@ body.dark .result-desc{color:#b9c7dc}
 .header{height:68px;padding:0 16px}
 .brand{font-size:19px;gap:9px}.brand-logo-wrap{width:34px;height:34px}.brand-logo-wrap img{width:22px;height:22px}
 .header-link{display:none}.icon-btn{width:38px;height:38px;font-size:16px}
-.hero{padding:105px 16px 90px}
+.hero{padding:102px 16px 92px}
 .hero-logo-box{width:56px;height:56px;border-radius:15px}.hero-logo-box img{width:36px;height:36px}
 .hero-title{font-size:clamp(38px,11vw,54px);letter-spacing:-2.8px}
-.hero-subtitle{font-size:13.5px;margin:14px 0 28px}
-.search-box{min-height:60px;padding:7px 8px 7px 15px;gap:8px;border-radius:16px}
+.hero-subtitle{font-size:13.5px;margin:14px 0 26px}
+.search-box{min-height:60px;padding:7px 8px 7px 14px;gap:8px;border-radius:16px}
 .search-box input{font-size:14.5px}.search-symbol{font-size:21px}
 .small-control{width:34px;height:36px}
 .search-submit{width:44px;height:44px;border-radius:12px}
 .search-submit svg{width:20px;height:20px}
 .hero-actions{gap:9px}.hero-btn{padding:11px 16px;font-size:12px}
-.category-row{gap:8px;margin-top:32px}
+.category-row{gap:8px;margin-top:30px}
 .category{padding:9px 13px;font-size:12px;gap:6px}
 .hero-bottom{bottom:18px;font-size:10px}
 .info-chip{right:14px;bottom:52px;font-size:11px;padding:8px 12px}
 .edition-wrap,.results{width:calc(100% - 28px)}
-.edition-banner img{max-height:200px}
+.edition-banner{border-radius:16px}
+.edition-banner img{max-height:none;aspect-ratio:16/9;object-fit:cover;object-position:center}
+.edition-badge{left:12px;bottom:12px;font-size:10px;padding:6px 11px}
 .footer{padding:20px;flex-direction:column;align-items:flex-start}
 .footer-links{gap:17px}.drawer{padding:20px 18px 30px}
 }
@@ -283,7 +286,7 @@ body.dark .result-desc{color:#b9c7dc}
 <div class="hero-bottom">A SMARTER WAY TO DISCOVER THE WEB · WARELIGENT</div>
 </section>
 
-<!-- 2027 EDITION BANNER (2nd Image: 1000025190.jpg saved as wareligent-2027.jpg) -->
+<!-- 2027 EDITION BANNER -->
 <div class="edition-wrap">
 <a href="https://wareligent.vercel.app" target="_blank" rel="noopener" class="edition-banner">
 <img src="wareligent-2027.jpg" alt="Wareligent 2027" onerror="this.parentElement.style.display='none'">
@@ -598,7 +601,7 @@ isExternal:false
 return{results,total:Number.isFinite(total)?total:results.length};
 }
 
-/* GET RESULTS */
+/* GET RESULTS — Supabase FIRST, external engines BELOW */
 async function getResults(query,type,page){
 const engines=externalResults(query,type);
 
@@ -621,8 +624,9 @@ database=await searchSupabase(query,page);
 databaseError=error.message;
 }
 
+/* Supabase results appear FIRST, then Google/Bing/DuckDuckGo/Wikipedia below */
 const combined=page===1
-?[...engines,...database.results]
+?[...database.results,...engines]
 :database.results;
 
 return{
